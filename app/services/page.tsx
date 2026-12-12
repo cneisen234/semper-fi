@@ -16,8 +16,7 @@ export const metadata: Metadata = {
 // inspections share one gallery of the chimneys, named for what each photo
 // shows; no photo claims which job it was.
 const chimneys: GallerySlide[] = [
-  { src: "/photos/stone-chimney-lake.webp", name: "Stone chimney", alt: "A fieldstone chimney with a stainless cap on a shingle roof, with pines and a lake behind." },
-  { src: "/photos/chimney-pipe-roof.webp", name: "Tall pipe", alt: "A tall stainless chimney pipe with a cap, rising through a shingle roof." },
+  { src: "/photos/stone-chimney-lake.webp", name: "Stone chimney liner", alt: "A fieldstone chimney with a stainless cap on a shingle roof, with pines and a lake behind." },
   { src: "/photos/chimney-pipe-roof-trees.webp", name: "Pipe and cap", alt: "A stainless chimney pipe and cap on a shingle roof, with bare trees behind." },
   { src: "/photos/chimney-pipe-braced-woods.webp", name: "Braced pipe", alt: "A stainless chimney pipe held by a three-legged brace on a roof, in the woods." },
   { src: "/photos/chimney-pipe-attic.webp", name: "In the attic", alt: "A stainless chimney pipe passing up through an attic, between insulated rafters." },
