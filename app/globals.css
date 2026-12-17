@@ -365,6 +365,49 @@
     height: 13px;
     color: var(--on-lead);
   }
+  /* The job switcher: a khaki track with the job showing raised on paper, so it
+     reads apart from the navy photo chips under it. */
+  .gallery-jobs {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+    padding: 4px;
+    border-radius: 9px;
+    background: var(--bone);
+  }
+  .gallery-job {
+    min-height: 44px;
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-family: var(--font-archivo), sans-serif;
+    font-weight: 600;
+    font-variation-settings: "wdth" 80;
+    font-size: 15px;
+    line-height: 1.15;
+    text-align: center;
+    color: var(--stone);
+    transition:
+      background-color 0.15s ease,
+      color 0.15s ease,
+      box-shadow 0.15s ease;
+  }
+  .gallery-job:hover {
+    color: var(--ink);
+  }
+  /* stacked when narrow; side by side once there's room for each name on one line */
+  @container (min-width: 560px) {
+    .gallery-jobs {
+      grid-auto-flow: column;
+      grid-auto-columns: minmax(0, 1fr);
+    }
+  }
+  .gallery-job[aria-pressed="true"] {
+    background: var(--paper);
+    color: var(--ink);
+    box-shadow:
+      0 1px 2px rgba(20, 25, 40, 0.12),
+      0 4px 10px -6px rgba(20, 25, 40, 0.3);
+  }
 
   @keyframes lightboxIn {
     from {

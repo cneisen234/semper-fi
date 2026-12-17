@@ -5,11 +5,15 @@ import Image from "next/image";
 import { BrushStar } from "@/components/Marks";
 import Zoom from "@/components/Zoom";
 
-export type GallerySlide = { src: string; alt: string; name: string };
+export type GallerySlide = { src: string; alt: string; name: string; job: string };
 
 // The photo gallery: one of his photos at a time in the site's matted frame,
 // with arrows, swipe, arrow keys, dots and a counter, named chips to pick a
 // photo, and a tap for full size (components/Zoom.tsx). Slides lazy-load.
+// Photos are grouped by job (Chris, 2026-12-17): it runs as one long gallery
+// (the arrows cross from one job into the next). A job switcher jumps to a
+// job's first photo and follows along as the photos change; the chips under it
+// are that job's photos, and the line under the photo names the job.
 
 function Arrow({ dir, onClick }: { dir: 1 | -1; onClick: () => void }) {
   return (
@@ -31,14 +35,37 @@ export default function WorkGallery({ slides, intro, label }: { slides: GalleryS
   const touchX = useRef<number | null>(null);
   const count = slides.length;
   const go = useCallback((dir: number) => setActive((a) => (a + dir + count) % count), [count]);
+  // the jobs in the order their photos come, each with the index of its first photo
+  const jobs = slides.reduce<{ job: string; start: number }[]>((list, s, i) => (list.some((j) => j.job === s.job) ? list : [...list, { job: s.job, start: i }]), []);
+  const job = slides[active].job;
+  const inJob = slides.filter((s) => s.job === job);
+  const place = inJob.indexOf(slides[active]) + 1;
 
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)] items-center gap-12 min-[900px]:grid-cols-[1fr_minmax(0,27rem)] min-[900px]:gap-[72px]">
-      <div>
+    // Desktop: the heading, job switcher and chips stack beside the photo, centered on it.
+    // Phones: heading and switcher, then the photo, then the chips under it, so picking a
+    // job shows its photo straight away.
+    <div className="grid grid-cols-[minmax(0,1fr)] min-[900px]:grid-cols-[1fr_minmax(0,27rem)] min-[900px]:grid-rows-[1fr_auto_auto_1fr] min-[900px]:gap-x-[72px]">
+      <div className="min-[900px]:col-start-1 min-[900px]:row-start-2">
         {intro}
-        {/* Pick a photo by name */}
-        <ul className="mt-8 flex flex-wrap gap-2.5">
-          {slides.map((s, i) => (
+        {/* The jobs: each jumps to its first photo; the photo showing marks its job */}
+        {jobs.length > 1 ? (
+          <div className="@container mt-8">
+            <div className="gallery-jobs" role="group" aria-label="Jobs">
+              {jobs.map((j) => (
+                <button key={j.job} type="button" onClick={() => setActive(j.start)} aria-pressed={j.job === job} className="gallery-job">
+                  {j.job}
+                </button>
+              ))}
+            </div>
+          </div>
+        ) : null}
+      </div>
+
+      {/* This job's photos, picked by name */}
+      <ul className="order-last mt-8 flex flex-wrap gap-2.5 min-[900px]:order-none min-[900px]:col-start-1 min-[900px]:row-start-3 min-[900px]:mt-5">
+        {slides.map((s, i) =>
+          s.job === job ? (
             <li key={s.src}>
               <button type="button" onClick={() => setActive(i)} aria-pressed={i === active} className="gallery-chip">
                 {/* the photo showing is marked with the star, the way the navbar marks the current page */}
@@ -46,12 +73,12 @@ export default function WorkGallery({ slides, intro, label }: { slides: GalleryS
                 {s.name}
               </button>
             </li>
-          ))}
-        </ul>
-      </div>
+          ) : null,
+        )}
+      </ul>
 
       <div
-        className="relative mx-auto w-full max-w-[27rem] px-2 sm:px-0"
+        className="relative mx-auto mt-12 w-full max-w-[27rem] px-2 sm:px-0 min-[900px]:col-start-2 min-[900px]:row-span-4 min-[900px]:row-start-1 min-[900px]:mt-0 min-[900px]:self-center"
         role="group"
         aria-roledescription="carousel"
         aria-label={label}
@@ -81,7 +108,7 @@ export default function WorkGallery({ slides, intro, label }: { slides: GalleryS
             >
               <div className="flex transition-transform duration-500 ease-out motion-reduce:transition-none" style={{ transform: `translateX(-${active * 100}%)` }}>
                 {slides.map((s, i) => (
-                  <div key={s.src} className="min-w-full" aria-hidden={i !== active} aria-roledescription="slide" aria-label={`${i + 1} of ${count}: ${s.name}`}>
+                  <div key={s.src} className="min-w-full" aria-hidden={i !== active} aria-roledescription="slide" aria-label={`${i + 1} of ${count}: ${s.job}, ${s.name}`}>
                     <Zoom src={s.src} alt={s.alt} focusable={i === active} className="block">
                       <div className="relative aspect-[4/5] w-full">
                         <Image src={s.src} alt={s.alt} fill className="object-cover" sizes="(min-width: 900px) 432px, 92vw" />
@@ -96,23 +123,26 @@ export default function WorkGallery({ slides, intro, label }: { slides: GalleryS
           <Arrow dir={1} onClick={() => go(1)} />
         </div>
 
-        {/* Dots and counter */}
+        {/* Dots for this job's photos, and which job this is with its place in it */}
         <div className="mt-7 flex flex-col items-center gap-3">
           <div className="flex justify-center gap-2">
-            {slides.map((s, i) => (
-              <button
-                key={s.src}
-                type="button"
-                aria-label={`Show ${s.name}`}
-                aria-current={i === active}
-                onClick={() => setActive(i)}
-                className="h-2.5 rounded-full transition-all"
-                style={{ width: i === active ? 22 : 10, background: i === active ? "var(--pop)" : "var(--line)" }}
-              />
-            ))}
+            {inJob.map((s) => {
+              const i = slides.indexOf(s);
+              return (
+                <button
+                  key={s.src}
+                  type="button"
+                  aria-label={`Show ${s.name}`}
+                  aria-current={i === active}
+                  onClick={() => setActive(i)}
+                  className="h-2.5 rounded-full transition-all"
+                  style={{ width: i === active ? 22 : 10, background: i === active ? "var(--pop)" : "var(--line)" }}
+                />
+              );
+            })}
           </div>
-          <p className="cond text-[15px] text-stone">
-            {active + 1} / {count}
+          <p className="cond text-center text-[15px] text-stone" aria-live="polite">
+            <span className="text-ink">{job}</span> · {place} of {inJob.length}
           </p>
         </div>
       </div>
