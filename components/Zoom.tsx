@@ -1,8 +1,9 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import Image from "next/image";
+import { useDialog } from "@/components/use-dialog";
 
 type Props = {
   src: string;
@@ -22,41 +23,26 @@ type Props = {
 export default function Zoom({ src, alt, className = "", focusable = true, children }: Props) {
   const [open, setOpen] = useState(false);
   const close = useCallback(() => setOpen(false), []);
-
-  useEffect(() => {
-    if (!open) return;
-    // Keep whatever scroll lock was already set (the phone menu) and restore it.
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
-    window.addEventListener("keydown", onKey);
-    return () => {
-      window.removeEventListener("keydown", onKey);
-      document.body.style.overflow = previousOverflow;
-    };
-  }, [open]);
+  const viewerRef = useRef<HTMLDivElement>(null);
+  // Focus goes to the close button, Tab stays in the viewer, Escape closes it, and focus returns to the photo.
+  useDialog(open, close, viewerRef);
 
   return (
     <>
-      <div
-        role="button"
+      <button
+        type="button"
         tabIndex={focusable ? 0 : -1}
         aria-label={`View larger: ${alt}`}
-        className={`cursor-zoom-in ${className}`}
+        className={`zoom-trigger w-full cursor-zoom-in text-left ${className}`}
         onClick={() => setOpen(true)}
-        onKeyDown={(e) => {
-          if (e.key === "Enter" || e.key === " ") {
-            e.preventDefault();
-            setOpen(true);
-          }
-        }}
       >
         {children}
-      </div>
+      </button>
 
       {open &&
         createPortal(
           <div
+            ref={viewerRef}
             className="lightbox-in fixed left-0 right-0 top-0 z-[100] flex h-screen cursor-zoom-out items-center justify-center"
             style={{
               height: "100dvh",

@@ -28,7 +28,7 @@ export default function Home() {
         <div className="wrap grid grid-cols-[minmax(0,1fr)] gap-14 pb-[340px] pt-12 min-[900px]:grid-cols-[1.08fr_.92fr] min-[900px]:gap-[72px] min-[900px]:pb-[220px] min-[900px]:pt-[92px]">
           <div>
             <p className="label">{sf.town}</p>
-            <h1 className="cast hero-title mb-7 mt-[18px] text-[34px] min-[900px]:text-[clamp(40px,5.2vw,68px)]">
+            <h1 className="cast hero-title mb-7 mt-[18px] text-[clamp(30px,9.4vw,34px)] min-[900px]:text-[clamp(40px,5.2vw,68px)]">
               I sweep chimneys and{" "}
               <em>
                 do inspections.

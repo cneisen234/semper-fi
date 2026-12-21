@@ -29,6 +29,7 @@
   --pop: #b3202c; /* scarlet stripe: thin, in small places (5.9:1 on the page) */
   --pop-navy: #e2626b; /* scarlet on dress blue: thin lines only, never small text (4.2:1) */
   --brick: #911f2b; /* chimney brick: the scarlet, deepened */
+  --dot: #8b8b8e; /* the gallery's unpicked dots: the line, deepened to 3:1 on the page so they read as controls */
 
   /* on dress blue */
   --on-lead: #f4f2ee;
@@ -117,6 +118,15 @@
   :focus-visible {
     outline: 2px solid var(--lead);
     outline-offset: 3px;
+  }
+  /* On the navy field, the footer and the dark photo viewer, the ring turns dress white (12.8:1). */
+  .on-navy :focus-visible,
+  .lightbox-in :focus-visible {
+    outline-color: var(--on-lead);
+  }
+  /* No ring when the skip link lands focus on the page itself */
+  main:focus {
+    outline: none;
   }
 }
 
@@ -317,6 +327,27 @@
   .gallery-arrow:hover {
     background: #16203a;
   }
+  /* A dot is a 44px-tall tap area, at least 24px wide (7px each side); only the dot shows. */
+  .gallery-dot {
+    display: flex;
+    align-items: center;
+    height: 44px;
+    padding-inline: 7px;
+  }
+  .gallery-dot span {
+    display: block;
+    height: 10px;
+    border-radius: 999px;
+    transition: width 0.15s ease, background-color 0.15s ease;
+  }
+  /* The photo button sits inside the frame's clipped photo, so the frame wears its focus ring. */
+  .zoom-trigger:focus-visible {
+    outline: none;
+  }
+  .frame:has(.zoom-trigger:focus-visible) {
+    outline: 2px solid var(--lead);
+    outline-offset: 3px;
+  }
   .gallery-crown {
     position: absolute;
     z-index: 2;
@@ -405,6 +436,7 @@
     background: var(--paper);
     color: var(--ink);
     box-shadow:
+      inset 0 0 0 1.5px var(--ink),
       0 1px 2px rgba(20, 25, 40, 0.12),
       0 4px 10px -6px rgba(20, 25, 40, 0.3);
   }
@@ -656,6 +688,30 @@
       bottom: 155px;
     }
   }
+}
+
+/* Skip link: hidden above the header until a keyboard reaches it, then it drops in like a tab. */
+.skip-link {
+  position: fixed;
+  left: 16px;
+  top: 0;
+  z-index: 60;
+  transform: translateY(-120%);
+  padding: 12px 20px;
+  border-radius: 0 0 6px 6px;
+  background: var(--lead);
+  color: var(--on-lead);
+  font-family: var(--font-archivo), sans-serif;
+  font-weight: 600;
+  font-variation-settings: "wdth" 80;
+  font-size: 16px;
+  text-decoration: none;
+  transition: transform 0.2s ease;
+}
+.skip-link:focus {
+  transform: translateY(0);
+  outline: 2px solid var(--lead);
+  outline-offset: 3px;
 }
 
 /* reCAPTCHA v3: the floating badge is hidden; Google's required notice is in the footer instead. */

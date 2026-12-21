@@ -7,8 +7,9 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useCallback, useRef, useState } from "react";
 import { BrushStar, Patch } from "@/components/Marks";
+import { useDialog } from "@/components/use-dialog";
 import { mainAction, navLinks, sf } from "@/lib/semper-fi";
 
 function Logo() {
@@ -27,17 +28,11 @@ export default function Navigation() {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
   const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`));
-  const close = () => setOpen(false);
-
-  useEffect(() => {
-    document.body.style.overflow = open ? "hidden" : "";
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
-    if (open) window.addEventListener("keydown", onKey);
-    return () => {
-      document.body.style.overflow = "";
-      window.removeEventListener("keydown", onKey);
-    };
-  }, [open]);
+  const close = useCallback(() => setOpen(false), []);
+  const menuRef = useRef<HTMLDivElement>(null);
+  const toggleRef = useRef<HTMLButtonElement>(null);
+  // Focus moves into the menu, Tab stays in it (the X included), Escape closes it.
+  useDialog(open, close, menuRef, toggleRef);
 
   return (
     <>
@@ -65,6 +60,7 @@ export default function Navigation() {
               {mainAction.label}
             </Link>
             <button
+              ref={toggleRef}
               type="button"
               onClick={() => setOpen((o) => !o)}
               aria-label={open ? "Close menu" : "Open menu"}
@@ -92,7 +88,11 @@ export default function Navigation() {
       </header>
 
       <div
+        ref={menuRef}
         id="phone-menu"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Menu"
         className={`fixed inset-0 z-40 overflow-y-auto bg-paper transition-opacity duration-300 min-[960px]:hidden ${open ? "opacity-100" : "pointer-events-none opacity-0"}`}
         aria-hidden={!open}
         inert={!open}

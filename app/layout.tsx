@@ -38,8 +38,14 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${archivo.variable} ${nunitoSans.variable}`}>
       <body className="flex min-h-screen flex-col">
+        {/* The first thing a keyboard reaches: jump past the header to the page */}
+        <a href="#main" className="skip-link">
+          Skip to content
+        </a>
         <Navigation />
-        <main className="flex-1">{children}</main>
+        <main id="main" tabIndex={-1} className="flex-1">
+          {children}
+        </main>
         <Footer />
         {RECAPTCHA_SITE_KEY ? (
           <Script src={`https://www.google.com/recaptcha/api.js?render=${RECAPTCHA_SITE_KEY}`} strategy="afterInteractive" />

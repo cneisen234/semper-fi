@@ -110,9 +110,9 @@ export default function WorkGallery({ slides, intro, label }: { slides: GalleryS
                 {slides.map((s, i) => (
                   <div key={s.src} className="min-w-full" aria-hidden={i !== active} aria-roledescription="slide" aria-label={`${i + 1} of ${count}: ${s.job}, ${s.name}`}>
                     <Zoom src={s.src} alt={s.alt} focusable={i === active} className="block">
-                      <div className="relative aspect-[4/5] w-full">
-                        <Image src={s.src} alt={s.alt} fill className="object-cover" sizes="(min-width: 900px) 432px, 92vw" />
-                      </div>
+                      <span className="relative block aspect-[4/5] w-full">
+                        <Image src={s.src} alt="" fill className="object-cover" sizes="(min-width: 900px) 432px, 92vw" />
+                      </span>
                     </Zoom>
                   </div>
                 ))}
@@ -125,7 +125,7 @@ export default function WorkGallery({ slides, intro, label }: { slides: GalleryS
 
         {/* Dots for this job's photos, and which job this is with its place in it */}
         <div className="mt-7 flex flex-col items-center gap-3">
-          <div className="flex justify-center gap-2">
+          <div className="-my-[17px] flex justify-center">
             {inJob.map((s) => {
               const i = slides.indexOf(s);
               return (
@@ -133,11 +133,12 @@ export default function WorkGallery({ slides, intro, label }: { slides: GalleryS
                   key={s.src}
                   type="button"
                   aria-label={`Show ${s.name}`}
-                  aria-current={i === active}
+                  aria-current={i === active ? "true" : undefined}
                   onClick={() => setActive(i)}
-                  className="h-2.5 rounded-full transition-all"
-                  style={{ width: i === active ? 22 : 10, background: i === active ? "var(--pop)" : "var(--line)" }}
-                />
+                  className="gallery-dot"
+                >
+                  <span style={{ width: i === active ? 22 : 10, background: i === active ? "var(--pop)" : "var(--dot)" }} />
+                </button>
               );
             })}
           </div>

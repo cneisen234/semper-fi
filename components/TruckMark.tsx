@@ -16,7 +16,7 @@ const INK = "#191D33"; // the lower lines' darker vinyl (sampled off the photo)
 
 export default function TruckMark({ className = "" }: { className?: string }) {
   return (
-    <svg viewBox="111 92 1560 780" className={className} role="img" aria-labelledby="truck-mark-title">
+    <svg viewBox="111 92 1560 780" className={className} role="group" aria-labelledby="truck-mark-title">
       <title id="truck-mark-title">{`${sf.name}, ${sf.phone}`}</title>
       {/* the name's rule sets the edges: the CSIA logo starts at its left end, the
           sweep ends at its right, and the two lines sit centered between them */}
