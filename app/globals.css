@@ -1,12 +1,9 @@
 @import "tailwindcss";
 
-/* ===========================================================================
-   Semper Fi Chimney Service · Hillman, MI · design tokens
-   He had no brand, so the brand comes from one idea: an old American trade,
+/* He had no brand, so the brand comes from one idea: an old American trade,
    done right, by a retired Gunnery Sergeant. The palette is his dress blues,
    said quietly: the midnight-blue coat, the white of the cover, the scarlet
    stripe. Everything else is the trade itself: brick, gunmetal, woodsmoke.
-   (Palette "Dress Blue & Scarlet", fonts "Cast Iron", picked by Chris 2026-12-05.)
 
    Dress blue is the one deep field and the main buttons.
    Scarlet is the stripe: thin lines, small labels, the quote marks, and the
@@ -14,7 +11,7 @@
    Brick is the chimney's own red, the scarlet deepened. The one solid red.
    The page is dress white, warm, never stark. Text is midnight.
    Red, white and blue meet in one small spot only: the patch.
-   =========================================================================== */
+   */
 
 :root {
   /* the neutral ladder */
@@ -31,12 +28,24 @@
   --brick: #911f2b; /* chimney brick: the scarlet, deepened */
   --dot: #8b8b8e; /* the gallery's unpicked dots: the line, deepened to 3:1 on the page so they read as controls */
 
+  --lead-press: #16203a; /* a dress blue button under the cursor */
+  --mat: #c9ccd3; /* behind a photo until it loads */
+
+  /* the patch's edge and its stitches */
+  --patch-edge: #151e33;
+  --patch-stitch: #2c3a5c;
+
+  /* the vinyl on his truck door, measured off a photo of it */
+  --truck-name: #141c42; /* "Semper Fi" */
+  --truck-ink: #191d33; /* the lines under it */
+
   /* on dress blue */
   --on-lead: #f4f2ee;
+  --on-lead-press: #ffffff; /* a white button under the cursor */
   --haze: #aeb4c2; /* smoke and quiet text on navy (7.1:1) */
 
   /* Kindling site conventions: theme (docs/site-conventions.md, in Pilot Light).
-     Kept here so a later Pilot Light hookup is easy; nothing reads them yet. */
+     Nothing here reads them; Pilot Light does once a site is connected. */
   --background: var(--paper);
   --foreground: var(--ink);
   --surface: var(--bone);
@@ -53,6 +62,12 @@
   --radius-button: 6px;
   --shadow: 0 34px 64px -34px rgba(20, 25, 40, 0.45);
   --shadow-button: none;
+  --shadow-frame: var(--shadow), 0 2px 6px rgba(20, 25, 40, 0.06);
+  --shadow-card: 0 18px 36px -18px rgba(20, 25, 40, 0.5), 0 1px 3px rgba(20, 25, 40, 0.08);
+  --shadow-arrow: 0 8px 18px -8px rgba(20, 25, 40, 0.5);
+  --shadow-crown: 0 8px 16px -8px rgba(20, 25, 40, 0.35);
+  --shadow-raised: 0 1px 2px rgba(20, 25, 40, 0.12), 0 4px 10px -6px rgba(20, 25, 40, 0.3);
+  --drop-patch: 0 10px 16px rgba(20, 25, 40, 0.28);
   --brand-soft: #dde1ea;
   --brand-soft-foreground: var(--lead);
 }
@@ -75,7 +90,7 @@
   --font-body: var(--font-nunito-sans);
 }
 
-/* ---- Base ---------------------------------------------------------------- */
+/* Base */
 
 @layer base {
   html {
@@ -132,7 +147,7 @@
 
 /* Component classes sit in the components layer, so Tailwind utilities can still override them. */
 @layer components {
-  /* ---- Layout ------------------------------------------------------------ */
+  /* Layout */
 
   .wrap {
     width: 100%;
@@ -146,30 +161,63 @@
     }
   }
 
-  /* ---- Type: Cast Iron ---------------------------------------------------- */
-
-  /* Headlines: Archivo, stretched wide and heavy. Mixed case, set tight. */
-  .cast {
+  /* The three cuts of Archivo: stretched for headlines, as it is for their words, narrowed for small type */
+  .cast,
+  .cast-name,
+  .patch-top,
+  .review-mark {
     font-family: var(--font-archivo), sans-serif;
     font-weight: 800;
     font-variation-settings: "wdth" 125;
-    letter-spacing: -0.03em;
-    line-height: 0.98;
   }
-
-  /* Archivo narrowed: nav, buttons, small type. */
-  .cond {
+  .review-lead,
+  .season p {
+    font-family: var(--font-archivo), sans-serif;
+    font-weight: 700;
+    font-variation-settings: "wdth" 100;
+  }
+  .cond,
+  .cond-name,
+  .caption,
+  .label,
+  .patch-bottom,
+  .btn,
+  .nav-link,
+  .gallery-chip,
+  .gallery-job,
+  .skip-link {
     font-family: var(--font-archivo), sans-serif;
     font-weight: 600;
     font-variation-settings: "wdth" 80;
+  }
+
+  /* Headlines: mixed case, set tight */
+  .cast {
+    letter-spacing: -0.03em;
+    line-height: 0.98;
+  }
+  .cond,
+  .caption {
     letter-spacing: 0.01em;
+  }
+  .caption {
+    font-size: 15px;
+    color: var(--stone);
+  }
+
+  /* The name beside the patch */
+  .cast-name {
+    letter-spacing: -0.03em;
+    line-height: 1;
+  }
+  .cond-name {
+    letter-spacing: 0.16em;
+    line-height: 1;
+    text-transform: uppercase;
   }
 
   /* Small letterspaced caps: the only all-caps on the site. Scarlet on the page. */
   .label {
-    font-family: var(--font-archivo), sans-serif;
-    font-weight: 600;
-    font-variation-settings: "wdth" 80;
     font-size: 13px;
     line-height: 1.3;
     letter-spacing: 0.14em;
@@ -182,21 +230,15 @@
 
   /* The patch's ring lettering */
   .patch-top {
-    font-family: var(--font-archivo), sans-serif;
-    font-weight: 800;
-    font-variation-settings: "wdth" 125;
     font-size: 23px;
     letter-spacing: 2.4px;
   }
   .patch-bottom {
-    font-family: var(--font-archivo), sans-serif;
-    font-weight: 600;
-    font-variation-settings: "wdth" 80;
     font-size: 14.5px;
     letter-spacing: 3.2px;
   }
 
-  /* ---- Buttons ------------------------------------------------------------ */
+  /* Buttons */
 
   .btn {
     display: inline-flex;
@@ -207,20 +249,21 @@
     padding: 0 1.6rem;
     border-radius: 6px;
     border: 2px solid transparent;
-    font-family: var(--font-archivo), sans-serif;
-    font-weight: 600;
-    font-variation-settings: "wdth" 80;
     font-size: 16px;
     letter-spacing: 0.01em;
     text-decoration: none;
     white-space: nowrap;
-    background: var(--lead);
-    color: var(--on-lead);
     transition: transform 0.15s ease, background-color 0.15s ease;
   }
   .btn:hover {
     transform: translateY(-1px);
-    background: #16203a;
+  }
+  .btn-navy {
+    background: var(--lead);
+    color: var(--on-lead);
+  }
+  .btn-navy:hover {
+    background: var(--lead-press);
   }
   .btn-line {
     background: transparent;
@@ -237,39 +280,34 @@
     color: var(--lead);
   }
   .btn-light:hover {
-    background: #fff;
+    background: var(--on-lead-press);
   }
-  .btn-sm {
+  .btn-compact {
     min-height: 42px;
     padding: 0 1.1rem;
     font-size: 15px;
   }
 
-  /* ---- Photos: matted, framed, a slight tilt ----------------------------- */
+  /* Photos: matted, framed, a slight tilt */
 
   .frame {
     position: relative;
     background: var(--bone);
     padding: 14px;
     border-radius: 6px;
-    box-shadow:
-      0 34px 64px -34px rgba(20, 25, 40, 0.45),
-      0 2px 6px rgba(20, 25, 40, 0.06);
+    box-shadow: var(--shadow-frame);
   }
   .frame .photo {
     position: relative;
     overflow: hidden;
     border-radius: 3px;
-    background: #c9ccd3;
+    background: var(--mat);
   }
 
-  /* ---- Navbar ------------------------------------------------------------- */
+  /* Navbar */
 
   .nav-link {
     position: relative;
-    font-family: var(--font-archivo), sans-serif;
-    font-weight: 600;
-    font-variation-settings: "wdth" 80;
     font-size: 16px;
     text-decoration: none;
   }
@@ -287,7 +325,7 @@
     color: var(--lead);
   }
 
-  /* ---- A heading marked with the brush star (components/StarHeading.tsx) --
+  /* A heading marked with the brush star (components/Title.tsx).
      The star sits in line, in front, centered on the first line of capitals.
      Sized in em so it lines up at every heading size. */
 
@@ -295,7 +333,6 @@
     display: flex;
     align-items: flex-start;
     gap: 0.34em;
-    line-height: 0.98; /* the headline leading; the star's offset is measured for it */
   }
   /* 0.17em down puts the star's middle on the middle of Archivo's capitals
      (measured: caps centered 0.48em below the top of a 0.98 line). */
@@ -306,7 +343,7 @@
     margin-top: 0.17em;
   }
 
-  /* ---- The gallery: one framed photo at a time ---------------------------- */
+  /* The gallery: one framed photo at a time */
 
   .gallery-arrow {
     position: absolute;
@@ -321,11 +358,11 @@
     background: var(--lead);
     color: var(--on-lead);
     transform: translateY(-50%);
-    box-shadow: 0 8px 18px -8px rgba(20, 25, 40, 0.5);
+    box-shadow: var(--shadow-arrow);
     transition: background-color 0.15s ease;
   }
   .gallery-arrow:hover {
-    background: #16203a;
+    background: var(--lead-press);
   }
   /* A dot is a 44px-tall tap area, at least 24px wide (7px each side); only the dot shows. */
   .gallery-dot {
@@ -336,9 +373,15 @@
   }
   .gallery-dot span {
     display: block;
+    width: 10px;
     height: 10px;
+    background: var(--dot);
     border-radius: 999px;
     transition: width 0.15s ease, background-color 0.15s ease;
+  }
+  .gallery-dot[aria-current="true"] span {
+    width: 22px;
+    background: var(--pop);
   }
   /* The photo button sits inside the frame's clipped photo, so the frame wears its focus ring. */
   .zoom-trigger:focus-visible {
@@ -361,16 +404,13 @@
     border-radius: 999px;
     background: var(--paper);
     border: 1.5px solid var(--line);
-    box-shadow: 0 8px 16px -8px rgba(20, 25, 40, 0.35);
+    box-shadow: var(--shadow-crown);
     transform: translateX(-50%);
   }
   .gallery-chip {
     display: inline-flex;
     align-items: center;
     gap: 7px;
-    font-family: var(--font-archivo), sans-serif;
-    font-weight: 600;
-    font-variation-settings: "wdth" 80;
     font-size: 15px;
     line-height: 1;
     padding: 10px 14px;
@@ -410,9 +450,6 @@
     min-height: 44px;
     padding: 8px 12px;
     border-radius: 6px;
-    font-family: var(--font-archivo), sans-serif;
-    font-weight: 600;
-    font-variation-settings: "wdth" 80;
     font-size: 15px;
     line-height: 1.15;
     text-align: center;
@@ -437,8 +474,7 @@
     color: var(--ink);
     box-shadow:
       inset 0 0 0 1.5px var(--ink),
-      0 1px 2px rgba(20, 25, 40, 0.12),
-      0 4px 10px -6px rgba(20, 25, 40, 0.3);
+      var(--shadow-raised);
   }
 
   @keyframes lightboxIn {
@@ -449,16 +485,20 @@
       opacity: 1;
     }
   }
+  /* Clear of a phone's own bars */
   .lightbox-in {
+    height: 100vh; /* for a browser that doesn't know dvh */
+    height: 100dvh;
+    padding: max(1rem, env(safe-area-inset-top)) 1rem max(1rem, env(safe-area-inset-bottom));
     animation: lightboxIn 0.18s ease-out both;
   }
+  .lightbox-close {
+    top: max(1rem, env(safe-area-inset-top));
+  }
 
-  /* ---- Reviews: their words, with a scarlet quote mark -------------------- */
+  /* Reviews: their words, with a scarlet quote mark */
 
   .review-lead {
-    font-family: var(--font-archivo), sans-serif;
-    font-weight: 700;
-    font-variation-settings: "wdth" 100;
     font-size: clamp(21px, 2.3vw, 28px);
     line-height: 1.35;
     letter-spacing: -0.01em;
@@ -467,20 +507,19 @@
   .review-mark {
     position: absolute;
     left: 0;
-    top: -0.12em;
-    font-family: var(--font-archivo), sans-serif;
-    font-weight: 800;
-    font-variation-settings: "wdth" 125;
-    font-size: 2.4em;
     line-height: 1;
     color: var(--pop);
   }
-  .review-mark-sm {
+  .review-mark-lead {
+    top: -0.12em;
+    font-size: 2.4em;
+  }
+  .review-mark-small {
     top: -0.1em;
     font-size: 2.2em;
   }
 
-  /* ---- The hero ----------------------------------------------------------- */
+  /* The hero */
 
   .hero-title em {
     font-style: normal;
@@ -506,16 +545,11 @@
     background: var(--paper);
     border-radius: 8px;
     padding: 16px 18px 18px;
-    box-shadow:
-      0 18px 36px -18px rgba(20, 25, 40, 0.5),
-      0 1px 3px rgba(20, 25, 40, 0.08);
+    box-shadow: var(--shadow-card);
     transform: rotate(-2deg);
     transition: opacity 0.4s ease;
   }
   .season p {
-    font-family: var(--font-archivo), sans-serif;
-    font-weight: 700;
-    font-variation-settings: "wdth" 100;
     font-size: 17px;
     line-height: 1.25;
     letter-spacing: -0.01em;
@@ -529,7 +563,7 @@
     }
   }
 
-  /* ---- The edge into the navy field: the ground, the chimney, its smoke --- */
+  /* The edge into the navy field: the ground, the chimney, its smoke */
 
   .edge {
     position: relative;
@@ -588,7 +622,7 @@
     }
   }
 
-  /* ---- The navy field ----------------------------------------------------- */
+  /* The navy field */
 
   .field {
     position: relative;
@@ -621,7 +655,7 @@
     border-top: 2px solid var(--pop-navy);
   }
 
-  /* ---- The visit card: the patch pinned at its corner, like it's sewn on -- */
+  /* The visit card: the patch pinned at its corner, like it's sewn on */
 
   .visit-patch {
     position: absolute;
@@ -630,7 +664,7 @@
     width: 150px;
     height: 150px;
     transform: rotate(-9deg);
-    filter: drop-shadow(0 10px 16px rgba(20, 25, 40, 0.28));
+    filter: drop-shadow(var(--drop-patch));
   }
   @media (max-width: 899px) {
     .visit-patch {
@@ -641,7 +675,7 @@
     }
   }
 
-  /* ---- Footer: the chimney again, smoke rising out of it ------------------ */
+  /* Footer: the chimney again, smoke rising out of it */
 
   .foot-edge {
     position: relative;
@@ -701,9 +735,6 @@
   border-radius: 0 0 6px 6px;
   background: var(--lead);
   color: var(--on-lead);
-  font-family: var(--font-archivo), sans-serif;
-  font-weight: 600;
-  font-variation-settings: "wdth" 80;
   font-size: 16px;
   text-decoration: none;
   transition: transform 0.2s ease;

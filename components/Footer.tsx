@@ -1,32 +1,34 @@
 import Link from "next/link";
-import { Chimney, Patch, Smoke } from "@/components/Marks";
+import { yearLabel } from "@/lib/dates";
+import { RECAPTCHA_SITE_KEY } from "@/lib/recaptcha-client";
 import { mainAction, navLinks, sf } from "@/lib/semper-fi";
+import { TextLink } from "./Button";
+import EmailAddress from "./EmailAddress";
+import { Chimney, Patch, Smoke } from "./Marks";
+import { RecaptchaNote } from "./RecaptchaNote";
 
-// The year is read once and cached, so the prerendered footer doesn't read the clock on every request.
+/** Kept with the page: Next won't build a page ahead of time that reads the clock by itself. */
 async function thisYear() {
   "use cache";
-  return new Date().getFullYear();
+  return yearLabel(new Date());
 }
 
-// Footer: the chimney again, smoke rising out of it, on the navy ground. Then the
-// patch, the same links as the header (one "Explore" column, fewer than six), and
-// how to reach him.
 export default async function Footer() {
   const year = await thisYear();
   return (
     <footer className="mt-auto">
       <div className="foot-edge" aria-hidden="true">
-        <Smoke className="smoke" />
+        <Smoke />
         <svg className="ground" viewBox="0 0 1440 70" preserveAspectRatio="none">
           <path d="M0 40 C 260 22, 520 52, 820 36 S 1260 20, 1440 34 L1440 70 L0 70 Z" fill="currentColor" />
         </svg>
-        <Chimney className="chimney" />
+        <Chimney />
       </div>
 
       <div className="on-navy bg-lead text-on-lead/80">
         <div className="wrap grid gap-10 pb-14 pt-8 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
           <div>
-            <Link href="/" aria-label={`${sf.shortName}, home`} className="inline-flex items-center gap-3 no-underline">
+            <Link href="/" aria-label={`${sf.shortName}, home`} className="inline-flex items-center gap-3">
               <Patch size="sm" className="h-12 w-12 shrink-0" />
               <span className="cast text-[22px] text-on-lead">{sf.mark}</span>
             </Link>
@@ -38,9 +40,9 @@ export default async function Footer() {
             <ul className="mt-3 space-y-1.5">
               {[...navLinks, mainAction].map((l) => (
                 <li key={l.href}>
-                  <Link href={l.href} className="no-underline hover:text-on-lead hover:underline">
+                  <TextLink look="footer" href={l.href}>
                     {l.label}
-                  </Link>
+                  </TextLink>
                 </li>
               ))}
             </ul>
@@ -49,24 +51,20 @@ export default async function Footer() {
           <div>
             <p className="label">Call or write</p>
             <p className="mt-3 leading-relaxed">
-              <a href={sf.phoneHref} className="font-bold text-on-lead no-underline hover:underline">
+              <TextLink look="footerPhone" href={sf.phoneHref}>
                 {sf.phone}
-              </a>
+              </TextLink>
               <br />
-              <a href={`mailto:${sf.email}`} className="no-underline hover:text-on-lead hover:underline">
-                {sf.emailParts[0]}
-                <wbr />
-                {sf.emailParts[1]}
-              </a>
+              <EmailAddress look="footer" />
             </p>
           </div>
 
           <div>
             <p className="label">Based in</p>
-            <p className="mt-3 leading-relaxed">{sf.town}</p>
-            <a href={sf.facebook} target="_blank" rel="noopener noreferrer" className="mt-2 inline-block no-underline hover:text-on-lead hover:underline">
+            <p className="mt-3 mb-2 leading-relaxed">{sf.town}</p>
+            <TextLink look="footer" href={sf.facebook}>
               Facebook
-            </a>
+            </TextLink>
           </div>
         </div>
         <div className="border-t border-on-lead/15">
@@ -76,25 +74,16 @@ export default async function Footer() {
             </p>
             <p>
               Website by{" "}
-              <a href="https://www.kindlingdigital.org/" target="_blank" rel="noopener noreferrer" className="font-bold text-on-lead/80 no-underline hover:text-on-lead hover:underline">
+              <TextLink look="credit" href="https://www.kindlingdigital.org/">
                 Kindling Digital
-              </a>
+              </TextLink>
             </p>
           </div>
-          {/* Google's required notice; it stands in for the floating reCAPTCHA badge */}
-          {process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY ? (
+          {RECAPTCHA_SITE_KEY && (
             <p className="wrap pb-5 text-[12px] text-on-lead/60">
-              Protected by reCAPTCHA. The Google{" "}
-              <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" className="underline hover:text-on-lead">
-                Privacy Policy
-              </a>{" "}
-              and{" "}
-              <a href="https://policies.google.com/terms" target="_blank" rel="noopener noreferrer" className="underline hover:text-on-lead">
-                Terms of Service
-              </a>{" "}
-              apply.
+              <RecaptchaNote />
             </p>
-          ) : null}
+          )}
         </div>
       </div>
     </footer>

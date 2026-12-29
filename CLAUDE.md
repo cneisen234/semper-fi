@@ -60,7 +60,7 @@ Every brand choice (colors, fonts, pieces) is checked against this, the way othe
 
 ## Site decisions
 - **No hours or open/closed sign.** He's not a storefront. Use a similar idea in its place (to be decided) (Chris, 2026-12-05).
-  - Built for review: the season card pinned on the hero photo (what time of year it is for a chimney, by Michigan time). Wording is a `// DEMO` guess.
+  - Built for review: the season card pinned on the hero photo (what time of year it is for a chimney, by Michigan time). The wording stays as it is (Chris, 2026-12-29).
 - **The navbar's main button says "Contact"** (was "Call Patrick"; Chris, 2026-12-05). Contact isn't repeated as a nav link; the footer lists it.
 - Pages: Home, Services, Reviews, About, plus Contact. Built one at a time, Chris reviews each.
 - **No Our Work page** (Chris, 2026-12-05): Services carries his photos, so it would repeat them. Home's "See the work" buttons go to Services.
@@ -76,15 +76,15 @@ Every brand choice (colors, fonts, pieces) is checked against this, the way othe
   - **His truck door lettering sits at the bottom of About** (Patrick asked, 2026-12-12), redrawn to match the truck exactly (`components/TruckMark.tsx`, generated from the fonts' real outlines: Times New Roman, Impact, Arial Black slanted; sizes and colors measured off the truck photo). The truck's Marine Corps emblem is replaced by the CSIA certified-sweep logo (Patrick's ask; Chris supplied the file). The sweep figure is the same top-hat silhouette as the truck's (found online, Chris confirmed the match). Aligned to the name's rule: the CSIA logo starts at its left end, the sweep ends at its right, the two lines are centered between them, and the sweep is as tall as the two lines. On About it closes his bio in the text column (desktop and phone). Reviewers also name a "Randy"; leave him off until Patrick confirms his role.
 - **Contact:** "Contact", one line pointing to Facebook, and the card with his phone and email (the patch on its corner). No form. No address or map: keep it as is (Chris, 2026-12-05); he isn't a storefront.
 - **One gallery per page**, ported from Refind's (`components/WorkGallery.tsx` + `Zoom.tsx`) and branded with the brush star: a star medallion crowns the frame, and the chosen chip carries the star (like the navbar's current page). Dots stay plain: never a row of stars.
-- **Star headings standard:** a brush star marking a heading sits in line, in front of it, centered on the first line of capitals (`components/StarHeading.tsx`, `.star-head`). Use it everywhere a star marks a heading.
+- **Star headings standard:** a brush star marking a heading sits in line, in front of it, centered on the first line of capitals (`StarTitle` in `components/Title.tsx`, `.star-head`). Use it everywhere a star marks a heading.
 
 ## Launch (Chris, 2026-12-05)
 - **Not a demo: it goes live as soon as it's built.** His real phone (989) 619-0041 and email semperfichimneyservice@gmail.com are on the site (from his Facebook page).
 - **No contact form unless Patrick asks for one.** The Contact page is a contact info page. Home has no contact section: the Contact button covers it (Chris: "redundant"). `components/ContactCard.tsx` (his phone and email, the patch on its corner) is kept for the Contact page.
-- **reCAPTCHA v3 on every page, the same setup as the other sites:** script in the root layout, Google's badge hidden, its required notice in the footer, `lib/recaptcha.ts` for the server check. Phone and email show normally. The keys get made for semperfichimney.com when the domain is hooked up (`.env.example`). A "tap to show" reveal was tried and rejected.
+- **reCAPTCHA v3 on every page, the same setup as the other sites:** script in the root layout, Google's badge hidden, its required notice in the footer, `lib/recaptcha.ts` for the server check. Phone and email show normally. `lib/recaptcha.ts` stays though no form uses it yet. A "tap to show" reveal was tried and rejected.
 - Footer credit: "Website by Kindling Digital", linking to https://www.kindlingdigital.org/.
-- **His domain: semperfichimney.com** (Chris, 2026-12-05), set as `siteUrl` in `lib/semper-fi.ts`. Bought, not hooked up yet.
-- Photos: 11 of his Facebook photos, his portrait, four through-the-wall and nine pellet stove job photos kept in `public/photos/` (webp). The hero is `stone-chimney-lake`.
+- **His domain: semperfichimney.com** (Chris, 2026-12-05), live. `siteUrl` in `lib/semper-fi.ts` has the `www`, because the address without it forwards there (2026-12-29).
+- Photos: 9 of his Facebook photos (the two no page used were removed, Chris, 2026-12-29), his portrait, four through-the-wall and nine pellet stove job photos kept in `public/photos/` (webp). The hero is `stone-chimney-lake`.
 
 ## Direction: An Old Trade, Done Right (chosen by Chris, 2026-12-05)
 - Modernize an old trade: making an old thing new.

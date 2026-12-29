@@ -1,8 +1,4 @@
-// Semper Fi Chimney Service: every business fact the site shows, in one place.
-// Each fact names its source. Values marked DEMO are still guesses, to confirm
-// before launch.
-//
-// Sources:
+// Every fact about the business, each with where it came from:
 //   [fb]    his Facebook page, facebook.com/p/Semper-Fi-Chimney-Service-LLC-100083714079524 (read 2026-12-05)
 //   [card]  his business card (sent by Chris, 2026-12-05)
 //   [post]  his Facebook post of December 2, 2026 (a stove install)
@@ -17,8 +13,8 @@ export const sf = {
   ownerFirst: "Patrick", // [card]
   ownerTitle: "Owner, GySgt USMC Retired", // [card] "Owner/GySgt USMC Retired"
 
-  // His domain (Chris, 2026-12-05). The sitemap, robots and share links use it.
-  siteUrl: "https://semperfichimney.com",
+  /** The live address, for the sitemap, robots.txt and share links. Without www it forwards here. */
+  siteUrl: "https://www.semperfichimney.com",
 
   town: "Hillman, Michigan", // [fb] [card] 7370 Klein Rd, Hillman, MI 49746
 
@@ -29,11 +25,9 @@ export const sf = {
   certified: "Certified chimney sweep through the Chimney Safety Institute of America.",
   installs: "I also assist home owners with hearth appliance installs.",
 
-  // The site goes live when it's built, so these are his real details (Chris, 2026-12-05).
   phone: "(989) 619-0041", // [fb]
   phoneHref: "tel:+19896190041",
   email: "semperfichimneyservice@gmail.com", // [fb] "Semperfichimneyservice@gmail.com"
-  emailParts: ["semperfichimneyservice", "@gmail.com"], // the email split at the @, so narrow spaces wrap it there and not mid-word
 
   facebook: "https://www.facebook.com/p/Semper-Fi-Chimney-Service-LLC-100083714079524", // [fb]
 } as const;
@@ -45,7 +39,6 @@ export const services = [
   { key: "installs", name: "Hearth appliance installs" },
 ] as const;
 
-// ---- Reviews -------------------------------------------------------------------
 // [google] His best and most recent Google reviews, all 5 stars, posted about three
 // months before 2026-12-05. Their words exactly; a long one is cut with "…" and
 // nothing added. Names are first name and last initial. Four is enough (Chris, 2026-12-05).
@@ -65,7 +58,6 @@ export const reviews = [
   },
   {
     name: "Mark C.",
-    // cut: the full review runs about three times this long
     text: "I called Patrick from Semper Fi Chimney Services, and he and Randy came out to clean my chimney. … They took their time and made sure everything was safe and correct. They cleaned everything up, and left my house and property better than they found it, I was VERY HAPPY, VERY HAPPY when they were finished.",
   },
   {
@@ -74,14 +66,11 @@ export const reviews = [
   },
 ] as const;
 
-// ---- Navigation --------------------------------------------------------------
-// Four plain links (Kindling navigation rule: up to 6 show as plain links). The
-// "Contact" button is the main action and isn't part of the menu, so Contact
-// isn't repeated as a link (Chris, 2026-12-05: "Call Patrick" became "Contact").
+/** The menu. Contact isn't in it: it has the header's button. */
 export const navLinks = [
   { href: "/", label: "Home" },
   { href: "/services", label: "Services" },
-  { href: "/reviews", label: "Reviews" }, // in Our Work's old place (Chris, 2026-12-05)
+  { href: "/reviews", label: "Reviews" },
   { href: "/about", label: "About" },
 ] as const;
 

@@ -1,30 +1,23 @@
 "use client";
 
-import { useCallback, useRef, useState } from "react";
-import { createPortal } from "react-dom";
 import Image from "next/image";
-import { useDialog } from "@/components/use-dialog";
+import { useCallback, useRef, useState, type ReactNode } from "react";
+import { createPortal } from "react-dom";
+import { useDialog } from "./use-dialog";
 
 type Props = {
   src: string;
   alt: string;
-  className?: string;
-  /** false takes the photo out of the tab order (an off-screen slide) */
-  focusable?: boolean;
-  children: React.ReactNode;
+  /** Off for a slide out of sight: it can't be reached with the keyboard. */
+  focusable: boolean;
+  children: ReactNode;
 };
 
-// Tap a photo to see it full size. The overlay is portaled into <body> so it
-// escapes any parent overflow. The whole midnight backdrop closes it on a tap
-// (only a tap on the photo itself is ignored), as do Escape and the close
-// button. Sized with dynamic viewport height and safe-area insets so the close
-// button never hides behind a phone's toolbars. No backdrop blur: on Android
-// Chrome a blurred, portaled fixed layer can stop taking taps.
-export default function Zoom({ src, alt, className = "", focusable = true, children }: Props) {
+/** Tap a photo to see it full size. No blur behind it: on Android a blurred layer over the page can stop taking taps. */
+export default function Zoom({ src, alt, focusable, children }: Props) {
   const [open, setOpen] = useState(false);
   const close = useCallback(() => setOpen(false), []);
   const viewerRef = useRef<HTMLDivElement>(null);
-  // Focus goes to the close button, Tab stays in the viewer, Escape closes it, and focus returns to the photo.
   useDialog(open, close, viewerRef);
 
   return (
@@ -33,7 +26,7 @@ export default function Zoom({ src, alt, className = "", focusable = true, child
         type="button"
         tabIndex={focusable ? 0 : -1}
         aria-label={`View larger: ${alt}`}
-        className={`zoom-trigger w-full cursor-zoom-in text-left ${className}`}
+        className="zoom-trigger block w-full cursor-zoom-in text-left"
         onClick={() => setOpen(true)}
       >
         {children}
@@ -43,12 +36,7 @@ export default function Zoom({ src, alt, className = "", focusable = true, child
         createPortal(
           <div
             ref={viewerRef}
-            className="lightbox-in fixed left-0 right-0 top-0 z-[100] flex h-screen cursor-zoom-out items-center justify-center"
-            style={{
-              height: "100dvh",
-              padding: "max(1rem, env(safe-area-inset-top)) 1rem max(1rem, env(safe-area-inset-bottom))",
-              backgroundColor: "rgba(26, 29, 38, 0.94)",
-            }}
+            className="lightbox-in fixed left-0 right-0 top-0 z-[100] flex cursor-zoom-out items-center justify-center bg-ink/94"
             onClick={close}
             role="dialog"
             aria-modal="true"
@@ -58,8 +46,7 @@ export default function Zoom({ src, alt, className = "", focusable = true, child
               type="button"
               aria-label="Close"
               onClick={close}
-              className="absolute right-4 z-[101] flex h-11 w-11 items-center justify-center rounded-full bg-on-lead/15 text-on-lead hover:bg-on-lead/25"
-              style={{ top: "max(1rem, env(safe-area-inset-top))" }}
+              className="lightbox-close absolute right-4 z-[101] flex h-11 w-11 items-center justify-center rounded-full bg-on-lead/15 text-on-lead hover:bg-on-lead/25"
             >
               <svg className="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
@@ -72,8 +59,7 @@ export default function Zoom({ src, alt, className = "", focusable = true, child
               width={1536}
               height={2048}
               onClick={(e) => e.stopPropagation()}
-              className="h-auto w-auto max-w-full cursor-default rounded-[6px] object-contain"
-              style={{ maxWidth: "min(100%, 1024px)", maxHeight: "85dvh" }}
+              className="h-auto max-h-[85dvh] w-auto max-w-[min(100%,1024px)] cursor-default rounded-[6px] object-contain"
               sizes="(max-width: 1024px) 100vw, 1024px"
               loading="eager"
             />

@@ -4,11 +4,11 @@ import { useEffect, type RefObject } from "react";
 
 const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
-// Keyboard handling for a panel that covers the page (the phone menu, the photo viewer):
-// focus moves in when it opens, Tab and Shift+Tab stay inside it, Escape closes it,
-// the page behind can't scroll, and focus goes back to whatever opened it.
-// `toggleRef` adds a button that sits outside the panel but stays usable while it's
-// open (the menu button that turns into the close X) to the Tab loop.
+/**
+ * What anything over the page does while it's open: the cursor goes into it and stays there, Escape closes it, the page
+ * behind stands still, and closed, the cursor goes back to what opened it.
+ * `toggleRef`: a menu button that stays on screen as the × joins the Tab loop.
+ */
 export function useDialog(
   open: boolean,
   onClose: () => void,
@@ -48,9 +48,15 @@ export function useDialog(
         first.focus();
       }
     };
+    // A phone turned sideways can swap the menu for the header's links: a menu nobody sees mustn't hold the page still
+    const onResize = () => {
+      if (!panel.getClientRects().length) onClose();
+    };
     document.addEventListener("keydown", onKey);
+    window.addEventListener("resize", onResize);
     return () => {
       document.removeEventListener("keydown", onKey);
+      window.removeEventListener("resize", onResize);
       document.body.style.overflow = previousOverflow;
       // Back to the opener, unless a link already took the visitor somewhere else.
       if (opener && document.contains(opener) && (document.activeElement === document.body || panel.contains(document.activeElement))) opener.focus();
