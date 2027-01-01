@@ -47,17 +47,19 @@ const chimneys: GallerySlide[] = [
   { job: hearth, src: "/photos/fireplace-insert-fieldstone.webp", name: "Fireplace insert", alt: "A black fireplace insert set into a fieldstone fireplace." },
 ];
 
-/** One thing worth knowing, with its picture under it. */
-function Explainer({ id, title, intro, children }: { id: string; title: string; intro: string; children: ReactNode }) {
+/** One thing worth knowing, with its picture under it. `onNavy`: for a light picture only, his black stoves and pipe get lost on it. */
+function Explainer({ id, title, intro, onNavy = false, children }: { id: string; title: string; intro: string; onNavy?: boolean; children: ReactNode }) {
   return (
-    <section id={id} className="wrap scroll-mt-20 pt-20 min-[900px]:pt-28">
-      <StarTitle as="h2" look="section">
-        {title}
-      </StarTitle>
-      <div className="mb-10 mt-5">
-        <Intro>{intro}</Intro>
+    <section id={id} className={onNavy ? "band band-navy on-navy" : "band"}>
+      <div className="wrap">
+        <StarTitle as="h2" look="section" onNavy={onNavy}>
+          {title}
+        </StarTitle>
+        <div className="mb-10 mt-5">
+          <Intro look={onNavy ? "onNavy" : "page"}>{intro}</Intro>
+        </div>
+        {children}
       </div>
-      {children}
     </section>
   );
 }
@@ -69,7 +71,7 @@ export default function Services() {
       <Explainer id="sweeping" title="When to sweep" intro={sweepRule}>
         <SootDepth />
       </Explainer>
-      <Explainer id="inspections" title="Inside a chimney" intro={inspectRule}>
+      <Explainer id="inspections" title="Inside a chimney" intro={inspectRule} onNavy>
         <ChimneyParts />
       </Explainer>
       <Explainer id="installs" title="Putting in a wood stove" intro={stoveRule}>
@@ -81,17 +83,19 @@ export default function Services() {
       <Explainer id="through-the-wall" title="Through the wall" intro={wallRule}>
         <ThroughWall />
       </Explainer>
-      <section id="photos" className="wrap scroll-mt-20 pb-24 pt-24 min-[900px]:pb-32 min-[900px]:pt-36">
-        <WorkGallery
-          slides={chimneys}
-          things={jobThings}
-          label="Chimney photos"
-          intro={
-            <StarTitle as="h2" look="section">
-              Chimney work
-            </StarTitle>
-          }
-        />
+      <section id="photos" className="band">
+        <div className="wrap">
+          <WorkGallery
+            slides={chimneys}
+            things={jobThings}
+            label="Chimney photos"
+            intro={
+              <StarTitle as="h2" look="section">
+                Chimney work
+              </StarTitle>
+            }
+          />
+        </div>
       </section>
     </>
   );

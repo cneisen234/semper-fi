@@ -78,6 +78,7 @@
   --shadow-card: 0 18px 36px -18px rgba(20, 25, 40, 0.5), 0 1px 3px rgba(20, 25, 40, 0.08);
   --shadow-arrow: 0 8px 18px -8px rgba(20, 25, 40, 0.5);
   --shadow-crown: 0 8px 16px -8px rgba(20, 25, 40, 0.35);
+  --shadow-ledge: 0 10px 14px -8px rgba(20, 25, 40, 0.35);
   --shadow-raised: 0 1px 2px rgba(20, 25, 40, 0.12), 0 4px 10px -6px rgba(20, 25, 40, 0.3);
   --drop-patch: 0 10px 16px rgba(20, 25, 40, 0.28);
   --brand-soft: #dde1ea;
@@ -540,6 +541,39 @@
     }
     .stone-note {
       padding: 3.25rem 3.5rem;
+    }
+  }
+
+  /* One thing on a page of several: each has a ground of its own, khaki or paper by turns, under a concrete ledge like the wall's cap */
+
+  .band {
+    --ledge: clamp(20px, 1.7vw, 30px);
+    position: relative;
+    scroll-margin-top: calc(5rem - var(--ledge)); /* the heading clears the header, and the ledge goes under it */
+    padding-block: calc(var(--ledge) + 4rem) 5rem;
+  }
+  .band:nth-of-type(even) {
+    background: var(--bone);
+  }
+  .band-navy {
+    background: var(--lead);
+    color: var(--on-lead);
+  }
+  .band::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: var(--ledge);
+    background: url("/drawn/stone-wall.webp") top center / max(100%, 1100px) auto no-repeat;
+    box-shadow: var(--shadow-ledge);
+  }
+  /* turned round, so its joints don't line up with the ones before and after */
+  .band:nth-of-type(even)::before {
+    transform: scaleX(-1);
+  }
+  @media (min-width: 900px) {
+    .band {
+      padding-block: calc(var(--ledge) + 5.5rem) 7rem;
     }
   }
 
@@ -1057,7 +1091,7 @@
     aspect-ratio: 1;
     overflow: hidden;
     border-radius: 6px;
-    background: var(--bone);
+    background: var(--paper);
   }
   @media (min-width: 900px) {
     .through-row {
