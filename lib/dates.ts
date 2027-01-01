@@ -11,8 +11,15 @@ const written = (options: Intl.DateTimeFormatOptions) => {
 };
 
 export const yearLabel = written({ year: "numeric" });
-const monthLabel = written({ month: "long" });
 const monthNumber = written({ month: "numeric" });
+const dayNumber = written({ day: "numeric" });
+const shortMonth = written({ month: "short" });
+
+/** Jan to Dec. */
+export const shortMonths = Array.from({ length: 12 }, (_, i) => shortMonth(new Date(Date.UTC(2027, i, 15))));
 
 /** 1 is January. */
-export const monthAt = (date: Date) => ({ number: Number(monthNumber(date)), name: monthLabel(date) });
+export const monthAt = (date: Date) => Number(monthNumber(date));
+
+/** How far into the year it is, from 0 to 1. Every month counts the same. */
+export const dayOfYearShare = (date: Date) => (monthAt(date) - 1 + (Number(dayNumber(date)) - 1) / 31) / 12;

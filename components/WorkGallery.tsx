@@ -3,9 +3,12 @@
 import { useCallback, useRef, useState, type ReactNode } from "react";
 import Image from "next/image";
 import { BrushStar } from "@/components/Marks";
+import ThingButton from "@/components/ThingButton";
 import Zoom from "@/components/Zoom";
 
 export type GallerySlide = { src: string; alt: string; name: string; job: string };
+/** The thing each job is known by: its drawing, and its fire if it has one. */
+export type JobThings = Record<string, { thing: string; lit?: string }>;
 
 /** A finger that moves less than this far was a tap. */
 const SWIPE_PX = 45;
@@ -28,42 +31,44 @@ function Arrow({ dir, onClick }: { dir: 1 | -1; onClick: () => void }) {
   );
 }
 
-/** His photos, one at a time, grouped by job. The arrows run through all of them; the chips and dots are only this job's. */
-export default function WorkGallery({ slides, intro, label }: { slides: GallerySlide[]; intro: ReactNode; label: string }) {
+/** His photos, one at a time, grouped by job. The arrows run through all of them; the small photos and dots are only this job's. */
+export default function WorkGallery({ slides, things, intro, label }: { slides: GallerySlide[]; things: JobThings; intro: ReactNode; label: string }) {
   const [active, setActive] = useState(0);
   const touchX = useRef<number | null>(null);
   const count = slides.length;
   const go = useCallback((dir: number) => setActive((a) => (a + dir + count) % count), [count]);
-  const jobs = slides.reduce<{ job: string; start: number }[]>((list, s, i) => (list.some((j) => j.job === s.job) ? list : [...list, { job: s.job, start: i }]), []);
+  const jobs = [...new Set(slides.map((s) => s.job))];
   const job = slides[active].job;
   const inJob = slides.filter((s) => s.job === job);
   const place = inJob.indexOf(slides[active]) + 1;
 
   return (
-    // On phones the chips come after the photo, so picking a job shows its photo straight away.
+    // On phones the small photos come after the large one, so picking a job shows its photo straight away.
     <div className="grid grid-cols-[minmax(0,1fr)] min-[900px]:grid-cols-[1fr_minmax(0,27rem)] min-[900px]:grid-rows-[1fr_auto_auto_1fr] min-[900px]:gap-x-[72px]">
       <div className="min-[900px]:col-start-1 min-[900px]:row-start-2">
         {intro}
         {jobs.length > 1 && (
-          <div className="@container mt-8">
-            <div className="gallery-jobs" role="group" aria-label="Jobs">
-              {jobs.map((j) => (
-                <button key={j.job} type="button" onClick={() => setActive(j.start)} aria-pressed={j.job === job} className="gallery-job">
-                  {j.job}
-                </button>
-              ))}
-            </div>
-          </div>
+          <ul className="things" data-set="jobs">
+            {jobs.map((name) => (
+              <li key={name}>
+                <ThingButton kind="pick" name={name} {...things[name]} isOn={name === job} onPress={() => setActive(slides.findIndex((s) => s.job === name))} />
+              </li>
+            ))}
+          </ul>
         )}
       </div>
 
-      <ul className="order-last mt-8 flex flex-wrap gap-2.5 min-[900px]:order-none min-[900px]:col-start-1 min-[900px]:row-start-3 min-[900px]:mt-5">
+      <ul className="order-last mt-8 flex flex-wrap gap-x-2.5 gap-y-4 min-[900px]:order-none min-[900px]:col-start-1 min-[900px]:row-start-3 min-[900px]:mt-5">
         {slides.map((s, i) =>
           s.job === job ? (
             <li key={s.src}>
-              <button type="button" onClick={() => setActive(i)} aria-pressed={i === active} className="gallery-chip">
-                {i === active && <BrushStar className="chip-star" />}
-                {s.name}
+              <button type="button" onClick={() => setActive(i)} aria-pressed={i === active} aria-label={s.name} className="gallery-chip">
+                <Image src={s.src} alt="" fill sizes="80px" className="object-cover" />
+                {i === active && (
+                  <span className="chip-star">
+                    <BrushStar className="h-3.5 w-3.5" />
+                  </span>
+                )}
               </button>
             </li>
           ) : null,
@@ -135,7 +140,8 @@ export default function WorkGallery({ slides, intro, label }: { slides: GalleryS
             })}
           </div>
           <p className="caption text-center" aria-live="polite">
-            <span className="text-ink">{job}</span> · {place} of {inJob.length}
+            <span className="block text-[17px] text-ink">{slides[active].name}</span>
+            {job} · {place} of {inJob.length}
           </p>
         </div>
       </div>

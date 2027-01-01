@@ -1,0 +1,17 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "semper-fi",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "dev"],
+      "port": 3017
+    },
+    {
+      "name": "ideas",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["/Users/christopherneisen/.claude/projects/-Users-christopherneisen-Desktop-client-websites-semper-fi/design-ideas/work/server.cjs"],
+      "port": 3098
+    }
+  ]
+}

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { TextLink } from "@/components/Button";
 import { BrushStar } from "@/components/Marks";
 import Review from "@/components/Review";
+import StoneWall from "@/components/StoneWall";
 import Title from "@/components/Title";
 import { google, reviews, sf } from "@/lib/semper-fi";
 
@@ -14,7 +15,8 @@ const [lead, ...rest] = reviews;
 
 export default function Reviews() {
   return (
-    <section className="wrap pb-10 pt-12 min-[900px]:pt-[92px]">
+    <>
+    <section className="wrap pb-12 pt-12 min-[900px]:pb-16 min-[900px]:pt-[92px]">
       <div className="mb-6">
         <Title as="h1" look="page">
           Reviews
@@ -25,10 +27,19 @@ export default function Reviews() {
         {google.count} reviews on Google
       </TextLink>
 
-      <div className="mt-12 border-t border-line pt-10 min-[900px]:mt-16 min-[900px]:pt-12">
-        <Review look="lead" review={lead} />
+    </section>
+
+      <div className="stone-room">
+        <StoneWall look="behind" />
+        <div className="wrap relative">
+          <div className="stone-note">
+            <Review look="lead" review={lead} />
+          </div>
+        </div>
       </div>
-      <ul className="mt-12 grid grid-cols-1 gap-x-10 gap-y-10 min-[900px]:mt-16 min-[900px]:grid-cols-3">
+
+      <section className="wrap pb-24 pt-16 min-[900px]:pb-32 min-[900px]:pt-24">
+      <ul className="grid grid-cols-1 gap-x-10 gap-y-10 min-[900px]:grid-cols-3">
         {rest.map((r) => (
           <li key={r.name} className="border-t border-line pt-7">
             <Review look="small" review={r} />
@@ -36,5 +47,6 @@ export default function Reviews() {
         ))}
       </ul>
     </section>
+    </>
   );
 }

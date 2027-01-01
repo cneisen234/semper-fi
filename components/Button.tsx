@@ -20,6 +20,8 @@ const LINK_LOOKS = {
   email: "text-[18px] font-bold text-ink underline-offset-4 hover:underline",
   phone: "cast text-[clamp(28px,3.2vw,38px)] text-lead hover:underline",
   google: "cond inline-flex items-center gap-2 text-[17px] text-ink hover:underline",
+  more: "cond inline-flex min-h-6 items-center text-[17px] text-ink underline underline-offset-4 hover:text-lead",
+  onNavy: "font-bold text-on-lead underline underline-offset-4",
   footer: "hover:text-on-lead hover:underline",
   footerPhone: "font-bold text-on-lead hover:underline",
   credit: "font-bold text-on-lead/80 hover:text-on-lead hover:underline",

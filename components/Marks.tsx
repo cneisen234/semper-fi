@@ -83,50 +83,6 @@ export function Patch({ size, className, title }: { size: "lg" | "sm"; className
   );
 }
 
-/** The brick chimney. Its base always sits behind the ground. */
-export function Chimney() {
-  const rows = [40, 58, 76, 94, 112, 130, 148, 166, 184, 202];
-  const beds = rows.map((y) => `M9 ${y}H87`).join("");
-  let joints = "";
-  let top = 21;
-  [...rows, 210].forEach((y, i) => {
-    const xs = i % 2 === 0 ? [35, 61] : [22, 48, 74];
-    joints += xs.map((x) => `M${x} ${top}V${y}`).join("");
-    top = y;
-  });
-  return (
-    <svg viewBox="0 0 96 210" className="chimney" aria-hidden="true" focusable="false">
-      <rect x="34" y="0" width="28" height="10" rx="1.5" fill="var(--stone)" />
-      <rect x="9" y="21" width="78" height="189" fill="var(--brick)" />
-      <g stroke="var(--paper)" strokeOpacity=".16" strokeWidth="1">
-        <path d={beds} />
-        <path d={joints} />
-      </g>
-      <rect x="66" y="21" width="21" height="189" fill="var(--ink)" fillOpacity=".16" />
-      <rect x="9" y="21" width="78" height="5" fill="var(--ink)" fillOpacity=".22" />
-      <rect x="2" y="9" width="92" height="13" rx="2" fill="var(--stone)" />
-    </svg>
-  );
-}
-
-/** The smoke over a chimney. */
-export function Smoke() {
-  const id = useDrawingId();
-  return (
-    <svg viewBox="0 0 120 150" preserveAspectRatio="none" className="smoke" aria-hidden="true" focusable="false">
-      <defs>
-        <linearGradient id={`${id}-up`} x1="0" x2="0" y1="1" y2="0">
-          <stop offset="0" stopColor="var(--stone)" stopOpacity=".85" />
-          <stop offset=".55" stopColor="var(--stone)" stopOpacity=".5" />
-          <stop offset="1" stopColor="var(--stone)" stopOpacity="0" />
-        </linearGradient>
-      </defs>
-      <path d="M58 150 C 52 128, 70 116, 62 98 S 40 70, 58 52 S 92 30, 80 8" fill="none" strokeWidth="2.6" strokeLinecap="round" vectorEffect="non-scaling-stroke" stroke={`url(#${id}-up)`} />
-      <path d="M64 146 C 66 128, 82 120, 78 104 S 66 84, 76 70" fill="none" strokeWidth="1.3" strokeLinecap="round" vectorEffect="non-scaling-stroke" stroke={`url(#${id}-up)`} opacity=".6" />
-    </svg>
-  );
-}
-
 /** A short line of smoke: the divider between sections. */
 export function SmokeWisp({ className }: { className: string }) {
   const id = useDrawingId();

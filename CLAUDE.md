@@ -30,8 +30,7 @@ Every brand choice (colors, fonts, pieces) is checked against this, the way othe
   - paper `#F4F2EE` (dress white), bone `#E6E3DC` (khaki), line `#D3CFC6`, stone `#62656E` (gunmetal), ink `#1A1D26` (midnight)
   - lead `#1E2A44` (dress blue: the one deep field, main buttons)
   - pop `#B3202C` (scarlet stripe: used thin), pop on navy `#E2626B` (stripes only: 4.2:1 on navy is too low for small text)
-  - brick `#911F2B` (the scarlet, deepened): the chimney's brick body. Chris wanted a bit more red: worked into the chimney, then subtly scattered elsewhere (Chris, 2026-12-05). Scattered so far: small labels on light ground, the quote marks, and one thin unbroken scarlet line over the services (the dress-blue stripe, doing the job of the divider). Chris rejected a short red tick on the divider as "slapped on": red has to do a real job.
-  - Chimney approved by Chris ("looking good, I like it", 2026-12-05): brick body, gunmetal concrete crown and flue, a shaded right side, a shadow under the crown. Its base always sits behind the navy ground and never shows below it.
+  - Scarlet stays small: labels on light ground, the quote marks, one wisp under the headline, the mark on the open stove door, and sweep season and the needle on the dial. Chris rejected a short red tick on a divider as "slapped on": red has to do a real job.
 - **Fonts: Cast Iron.** Archivo expanded (`wdth` 125, 800) for headlines; Archivo condensed (`wdth` 80, 600) for labels, nav, buttons. Body: Nunito Sans.
 - Chris: the overall look is still generic. A logo and the site's unique element are still to come.
 - **Unique element: the Brush Star + the Woodsmoke Line, together** (Chris, 2026-12-05).
@@ -39,7 +38,7 @@ Every brand choice (colors, fonts, pieces) is checked against this, the way othe
   - Woodsmoke Line: one drawn line of chimney smoke, rising and curling. Chris: it "completes" the idea.
   - Unique element first, then the logo.
   - **The red, white and blue must be SUBTLE** (Chris, 2026-12-05). People should think "heh, I see what he did there, that's clever," never "is this guy a chimney sweep or a patriot?" Chimney sweep reads first; stars and stripes is the second-look discovery.
-    - No brush sticking out of a chimney: it read as odd, and the redraw read as odder (Chris, 2026-12-05). Every chimney gets the smoke version, the same as the footer, to keep it consistent.
+    - No brush sticking out of a chimney: it read as odd, and the redraw read as odder (Chris, 2026-12-05). Inside a cut-open flue is fine.
     - Star and smoke are usually neutral or tone-on-tone. Scarlet smoke appears once per page; a white star on navy is rare.
     - All three colors meet in one small spot only (e.g. the seal), never large together.
     - One large star per page, ever. Never rows of stars. Copy never mentions the flag.
@@ -58,24 +57,38 @@ Every brand choice (colors, fonts, pieces) is checked against this, the way othe
   - The smoke S: "looks more like smoke from a coffee mug than a chimney."
   - The Brush Star beside the name: shown, not picked.
 
+## The big pieces (Chris, 2027-01-01)
+He picked these after seeing them as rough ideas, with Bear Builders, Soady Poppers and Refind as the bar. Each is a real material from Patrick's photos, showing what Patrick does.
+- **The cabin through the year** (`SeasonHero`), top of Home. It follows the season by itself on Michigan's date, and visitors never pick it. The season decides what's lit: the stove in winter, the attic in spring, the flue with the brush in it in fall. The lines are the old season card's, in `lib/seasons.ts`.
+- **Headline:** "An old trade, done right." It replaced "I sweep chimneys and do inspections.", which was too obvious.
+- **The cabin at night** (`NightCabin`), top of Services. Its buttons are stove doors (`StoveDoor`): each opens onto its service's part of the house and lights it there. Home's "What I do" has the same doors as links.
+- **Explainers, like D & D's** ("We can do a lot of this type of stuff for Patrick"): one true fact, drawn. On Services: when to sweep (`SootDepth`), the parts of a chimney (`ChimneyParts`), putting in a wood stove and putting in an insert (`PutTogether`), and the wall cut open between his inside and outside photos (`ThroughWall`).
+- **Everything about the trade is verified, the drawings as much as the words** (Chris: "make sure we verify it so we're not giving wrong info in his name"). Every line has its source in `lib/chimney.ts`: the chimney safety institute, a chimney guild, and the makers' install manuals. In the drawings: nothing that burns within 3 feet of a stove, chimneys at least 3 feet above the roof and 2 feet above anything within 10 feet, air space round every pipe, no wood or insulation against a chimney. Check a new drawing against the manuals before it goes on the site.
+- **No lists of text buttons** (Chris). The button is the thing itself (`ThingButton`): stoves that light, parts that go into the room, his tools for the gallery's jobs, pins on the chimney.
+- **Fieldstone is for dividers and backgrounds** (`StoneWall`), never a piece of its own. It has to look clean and finished: a level concrete cap with whole stones under it. A ragged top of loose stones "looks broken". It replaced the curved ground and the flat brick chimney with its smoke.
+- **The stove dial** (`StoveDial`), at the bottom of Home, its pipe standing on the stone wall: his year on a stove pipe thermometer, the needle at today, "When to call" beside it. It was on Contact; Chris moved it.
+- **Rejected, don't bring back:** looking down the flue from the roof ("dumb").
+- The pictures in `public/drawn/` are rendered. The models, the scripts that make them and the rough preview are in `~/.claude/projects/-Users-christopherneisen-Desktop-client-websites-semper-fi/design-ideas/`.
+
 ## Site decisions
 - **No hours or open/closed sign.** He's not a storefront. Use a similar idea in its place (to be decided) (Chris, 2026-12-05).
-  - Built for review: the season card pinned on the hero photo (what time of year it is for a chimney, by Michigan time). The wording stays as it is (Chris, 2026-12-29).
+  - It's the season: the cabin at the top of Home and the stove dial at the bottom. Across the year the lines cover all three of his services; summer is the hearth install, so it never reads as a slow season (Chris, 2027-01-01).
 - **The navbar's main button says "Contact"** (was "Call Patrick"; Chris, 2026-12-05). Contact isn't repeated as a nav link; the footer lists it.
 - Pages: Home, Services, Reviews, About, plus Contact. Built one at a time, Chris reviews each.
-- **No Our Work page** (Chris, 2026-12-05): Services carries his photos, so it would repeat them. Home's "See the work" buttons go to Services.
+- **No Our Work page** (Chris, 2026-12-05): Services carries his photos, so it would repeat them. Home's buttons go to Services. **"From the job" and "See the work" are banned wording:** they read as AI to Chris (2027-01-01). It's "Stoves and chimneys", "More photos" and "Services".
 
 ## Page decisions (Chris, 2026-12-05)
 - **Show, don't tell.** His photos carry the pages. Don't add words to fill out thin copy, and don't quote his posts on the page.
-- **Services:** "Services" + his certification line, then one gallery for sweeping AND inspections ("Chimney sweeping and inspections", four chimney photos ("Tall pipe" removed: Braced pipe already shows one; Patrick, 2026-12-12; "Stone chimney" renamed "Stone chimney liner", Patrick, 2026-12-12), chips named for what each photo shows), then the navy field: "Hearth appliance installs", his sentence, two stove photos.
-  - **Photos are labeled by job** (Chris, 2026-12-17; the earlier "no photo claims which job" was a mistake). One gallery, "Chimney work", grouped by job: a job switcher (khaki track, the job showing raised on paper) jumps to a job's first photo and follows along as the photos change; the chips and dots are only that job's photos; the arrows run through every photo across all jobs; the line under the photo names the job and its place in it ("Through-the-wall chimneys · 1 of 4"). The switcher stacks when its column is narrow and sits side by side when there's room. The job showing also has a thin ink edge, so the choice doesn't rest on the paper-on-khaki lift alone (accessibility, Chris approved 2026-12-21). On phones the chips sit under the photo, so picking a job shows its photo straight away. (First built as job names over grouped chips with a tag on the photo; Chris: the UX could be better, 2026-12-17.)
+- **Services:** the night cabin, the explainers, then one gallery, "Chimney work". ("Tall pipe" was removed and "Stone chimney" renamed "Stone chimney liner", Patrick, 2026-12-12.)
+  - **Photos are labeled by job** (Chris, 2026-12-17; the earlier "no photo claims which job" was a mistake). One gallery, "Chimney work", grouped by job: each job's button is its thing (a brush, a pipe through a wall, a pellet stove, an insert) and jumps to that job's first photo; the small photos and dots are only that job's; the arrows run through every photo across all jobs; under the photo stand its name, the job and its place in it. On phones the small photos sit under the large one. (First built as job names over grouped chips with a tag on the photo; Chris: the UX could be better, 2026-12-17.)
   - Jobs so far: "Sweeping and inspections" (the four chimney photos) and "Through-the-wall chimneys" (Patrick's "through the wall": the stove pipe goes out through the house wall and a chimney runs up the outside; four photos he sent 2026-12-17, `through-wall-*.webp`; the gable photo is cropped to drop his trailer's Marine Corps emblem and plate).
+  - "Stoves and inserts": the two photos that stood in the old hearth section.
   - "Pellet stove installs" (Patrick's "pellets stove installs", 2026-12-17): ten photos, `pellet-*.webp`. "Vent under a window" uses the existing `pellet-vent-siding.webp` (the same photo he sent). Home's "Pellet stove" photo (`pellet-stove-lit.webp`) is another shot of the knotty pine stove.
-- **Reviews is its own page, in Our Work's old place in the menu** (Chris, 2026-12-05). Never put the reviews on Home: Home keeps its "From the job" photos. Four of his Google reviews (Dustin M., Karen F., Mark C., Ruth M.), their words exactly, first name and last initial; four is enough (Chris). Dustin's is shown large. "33 reviews on Google" (as of 2026-12-05) links to his Google listing; no star rating number (Chris removed "4.6 on Google").
+- **Reviews is its own page, in Our Work's old place in the menu** (Chris, 2026-12-05). Never put the reviews on Home: Home keeps its "From the job" photos. Four of his Google reviews (Dustin M., Karen F., Mark C., Ruth M.), their words exactly, first name and last initial; four is enough (Chris). Dustin's is shown large, on a card against the stone wall. "33 reviews on Google" (as of 2026-12-05) links to his Google listing; no star rating number (Chris removed "4.6 on Google").
 - **About** (Chris, 2026-12-05): his name and rank, his own Facebook words, "Based in Hillman, Michigan". **His photo replaced the large patch** (Patrick asked, 2026-12-12): `patrick-harder.webp`, cut out of the dark background onto a slate-blue backdrop (a light one blended into the page), in the site's photo frame. No story yet; add it if Patrick sends one.
   - **His truck door lettering sits at the bottom of About** (Patrick asked, 2026-12-12), redrawn to match the truck exactly (`components/TruckMark.tsx`, generated from the fonts' real outlines: Times New Roman, Impact, Arial Black slanted; sizes and colors measured off the truck photo). The truck's Marine Corps emblem is replaced by the CSIA certified-sweep logo (Patrick's ask; Chris supplied the file). The sweep figure is the same top-hat silhouette as the truck's (found online, Chris confirmed the match). Aligned to the name's rule: the CSIA logo starts at its left end, the sweep ends at its right, the two lines are centered between them, and the sweep is as tall as the two lines. On About it closes his bio in the text column (desktop and phone). Reviewers also name a "Randy"; leave him off until Patrick confirms his role.
 - **Contact:** "Contact", one line pointing to Facebook, and the card with his phone and email (the patch on its corner). No form. No address or map: keep it as is (Chris, 2026-12-05); he isn't a storefront.
-- **One gallery per page**, ported from Refind's (`components/WorkGallery.tsx` + `Zoom.tsx`) and branded with the brush star: a star medallion crowns the frame, and the chosen chip carries the star (like the navbar's current page). Dots stay plain: never a row of stars.
+- **One gallery per page**, ported from Refind's (`components/WorkGallery.tsx` + `Zoom.tsx`) and branded with the brush star: a star medallion crowns the frame, and the small photo showing carries the star (like the navbar's current page). Dots stay plain: never a row of stars.
 - **Star headings standard:** a brush star marking a heading sits in line, in front of it, centered on the first line of capitals (`StarTitle` in `components/Title.tsx`, `.star-head`). Use it everywhere a star marks a heading.
 
 ## Launch (Chris, 2026-12-05)
@@ -84,7 +97,7 @@ Every brand choice (colors, fonts, pieces) is checked against this, the way othe
 - **reCAPTCHA v3 on every page, the same setup as the other sites:** script in the root layout, Google's badge hidden, its required notice in the footer, `lib/recaptcha.ts` for the server check. Phone and email show normally. `lib/recaptcha.ts` stays though no form uses it yet. A "tap to show" reveal was tried and rejected.
 - Footer credit: "Website by Kindling Digital", linking to https://www.kindlingdigital.org/.
 - **His domain: semperfichimney.com** (Chris, 2026-12-05), live. `siteUrl` in `lib/semper-fi.ts` has the `www`, because the address without it forwards there (2026-12-29).
-- Photos: 9 of his Facebook photos (the two no page used were removed, Chris, 2026-12-29), his portrait, four through-the-wall and nine pellet stove job photos kept in `public/photos/` (webp). The hero is `stone-chimney-lake`.
+- Photos: 9 of his Facebook photos (the two no page used were removed, Chris, 2026-12-29), his portrait, four through-the-wall and nine pellet stove job photos kept in `public/photos/` (webp). `stone-chimney-lake` was the first hero, and is in the gallery.
 
 ## Direction: An Old Trade, Done Right (chosen by Chris, 2026-12-05)
 - Modernize an old trade: making an old thing new.

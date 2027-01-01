@@ -3,12 +3,12 @@
 /* He had no brand, so the brand comes from one idea: an old American trade,
    done right, by a retired Gunnery Sergeant. The palette is his dress blues,
    said quietly: the midnight-blue coat, the white of the cover, the scarlet
-   stripe. Everything else is the trade itself: brick, gunmetal, woodsmoke.
+   stripe. Everything else is the trade itself: fieldstone, iron, woodsmoke.
 
    Dress blue is the one deep field and the main buttons.
    Scarlet is the stripe: thin lines, small labels, the quote marks, and the
    one scarlet wisp of smoke on a page. Never a slab.
-   Brick is the chimney's own red, the scarlet deepened. The one solid red.
+   Fieldstone, clay, iron and steel are in the drawn pictures in public/drawn.
    The page is dress white, warm, never stark. Text is midnight.
    Red, white and blue meet in one small spot only: the patch.
    */
@@ -18,14 +18,13 @@
   --paper: #f4f2ee; /* dress white: the page */
   --bone: #e6e3dc; /* khaki: cards, mats, frames */
   --line: #d3cfc6; /* thin rules */
-  --stone: #62656e; /* gunmetal: secondary text, smoke, the chimney crown (5.4:1 on the page) */
+  --stone: #62656e; /* gunmetal: secondary text and smoke (5.4:1 on the page) */
   --ink: #1a1d26; /* midnight: all main text (16:1 on the page) */
 
   /* the brand */
   --lead: #1e2a44; /* dress blue: the one deep field, main buttons */
   --pop: #b3202c; /* scarlet stripe: thin, in small places (5.9:1 on the page) */
   --pop-navy: #e2626b; /* scarlet on dress blue: thin lines only, never small text (4.2:1) */
-  --brick: #911f2b; /* chimney brick: the scarlet, deepened */
   --dot: #8b8b8e; /* the gallery's unpicked dots: the line, deepened to 3:1 on the page so they read as controls */
 
   --lead-press: #16203a; /* a dress blue button under the cursor */
@@ -38,6 +37,19 @@
   /* the vinyl on his truck door, measured off a photo of it */
   --truck-name: #141c42; /* "Semper Fi" */
   --truck-ink: #191d33; /* the lines under it */
+
+  /* his stoves and their pipe */
+  --iron: #24272e;
+  --iron-light: #4b505b;
+  --iron-dark: #0c0d10;
+  --steel: #8e939c;
+  --steel-light: #eceef1;
+  --steel-dark: #5b606a;
+  --embers: #ffb45e; /* the light round an open stove door */
+
+  /* the year on the stove dial, beside the scarlet of sweep season and the dress blue of winter */
+  --dial-spring: #7d8a6d;
+  --dial-summer: #b59a62;
 
   /* on dress blue */
   --on-lead: #f4f2ee;
@@ -81,7 +93,6 @@
   --color-lead: var(--lead);
   --color-pop: var(--pop);
   --color-pop-navy: var(--pop-navy);
-  --color-brick: var(--brick);
   --color-on-lead: var(--on-lead);
   --color-haze: var(--haze);
 
@@ -171,7 +182,7 @@
     font-variation-settings: "wdth" 125;
   }
   .review-lead,
-  .season p {
+  .year-says {
     font-family: var(--font-archivo), sans-serif;
     font-weight: 700;
     font-variation-settings: "wdth" 100;
@@ -183,8 +194,10 @@
   .patch-bottom,
   .btn,
   .nav-link,
-  .gallery-chip,
-  .gallery-job,
+  .thing-name,
+  .stove-name,
+  .soot-mark,
+  .dial-month,
   .skip-link {
     font-family: var(--font-archivo), sans-serif;
     font-weight: 600;
@@ -407,74 +420,34 @@
     box-shadow: var(--shadow-crown);
     transform: translateX(-50%);
   }
+  /* A job's photos, small. The one showing wears the star. */
   .gallery-chip {
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    font-size: 15px;
-    line-height: 1;
-    padding: 10px 14px;
+    position: relative;
+    display: block;
+    width: 60px;
+    height: 72px;
     border-radius: 6px;
-    border: 1.5px solid var(--line);
-    color: var(--ink);
-    background: transparent;
-    transition:
-      background-color 0.15s ease,
-      border-color 0.15s ease,
-      color 0.15s ease;
+    box-shadow: var(--shadow-raised);
   }
-  .gallery-chip:hover {
-    border-color: var(--ink);
+  .gallery-chip img {
+    border-radius: 6px;
   }
+  .gallery-chip:hover,
   .gallery-chip[aria-pressed="true"] {
-    background: var(--lead);
-    border-color: var(--lead);
-    color: var(--on-lead);
+    box-shadow: 0 0 0 3px var(--paper), 0 0 0 5px var(--lead);
   }
   .gallery-chip .chip-star {
-    width: 13px;
-    height: 13px;
-    color: var(--on-lead);
-  }
-  /* The job switcher: a khaki track with the job showing raised on paper, so it
-     reads apart from the navy photo chips under it. */
-  .gallery-jobs {
+    position: absolute;
+    left: 50%;
+    bottom: -9px;
     display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 4px;
-    padding: 4px;
-    border-radius: 9px;
-    background: var(--bone);
-  }
-  .gallery-job {
-    min-height: 44px;
-    padding: 8px 12px;
-    border-radius: 6px;
-    font-size: 15px;
-    line-height: 1.15;
-    text-align: center;
-    color: var(--stone);
-    transition:
-      background-color 0.15s ease,
-      color 0.15s ease,
-      box-shadow 0.15s ease;
-  }
-  .gallery-job:hover {
-    color: var(--ink);
-  }
-  /* stacked when narrow; side by side once there's room for each name on one line */
-  @container (min-width: 560px) {
-    .gallery-jobs {
-      grid-auto-flow: column;
-      grid-auto-columns: minmax(0, 1fr);
-    }
-  }
-  .gallery-job[aria-pressed="true"] {
-    background: var(--paper);
-    color: var(--ink);
-    box-shadow:
-      inset 0 0 0 1.5px var(--ink),
-      var(--shadow-raised);
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 999px;
+    background: var(--lead);
+    color: var(--on-lead);
+    transform: translateX(-50%);
   }
 
   @keyframes lightboxIn {
@@ -535,90 +508,634 @@
     overflow: visible;
   }
 
-  /* The season card: what time of year it is for a chimney, pinned over the photo */
-  .season {
-    position: absolute;
-    z-index: 2;
-    left: -46px;
-    bottom: -34px;
-    width: 250px;
-    background: var(--paper);
-    border-radius: 8px;
-    padding: 16px 18px 18px;
-    box-shadow: var(--shadow-card);
-    transform: rotate(-2deg);
-    transition: opacity 0.4s ease;
-  }
-  .season p {
-    font-size: 17px;
-    line-height: 1.25;
-    letter-spacing: -0.01em;
-    margin-top: 8px;
-  }
-  @media (max-width: 899px) {
-    .season {
-      left: -26px;
-      bottom: -40px;
-      width: 220px;
-    }
-  }
+  /* Fieldstone: a finished wall with a level cap where a page meets a navy field or the footer, and the wall behind a review */
 
-  /* The edge into the navy field: the ground, the chimney, its smoke */
-
-  .edge {
-    position: relative;
-    height: 130px;
-    margin-top: -130px;
-    z-index: 2;
+  .stones-edge {
     pointer-events: none;
+    position: relative;
+    z-index: 2;
+    height: clamp(96px, 9vw, 150px);
+    background: url("/drawn/stone-wall.webp") top center / max(100%, 1100px) auto no-repeat;
   }
-  .edge .curve {
+  .stones-behind {
     position: absolute;
     inset: 0;
-    width: 100%;
-    height: 100%;
+    background: url("/drawn/stone-room.webp") center / cover;
   }
-  .edge .ground {
-    z-index: 2; /* in front of the chimney's base */
+  .stone-room {
+    position: relative;
+    padding-block: 3.5rem;
+    box-shadow: inset 0 14px 22px -14px var(--ink), inset 0 -14px 22px -14px var(--ink);
   }
-  .edge .stack {
-    position: absolute;
+  .stone-note {
+    max-width: 58rem;
+    padding: 2.25rem 1.5rem;
+    border-radius: var(--radius);
+    background: var(--paper);
+    box-shadow: var(--shadow-card);
+  }
+  @media (min-width: 900px) {
+    .stone-room {
+      padding-block: 5.5rem;
+    }
+    .stone-note {
+      padding: 3.25rem 3.5rem;
+    }
+  }
+
+  /* The top of Home: the cabin through the year */
+
+  .year {
+    position: relative;
+    overflow: hidden;
+  }
+  .year-words {
+    position: relative;
     z-index: 1;
-    left: calc(max(60px, 50% - 530px) + 410px);
-    bottom: 8px;
-    width: 96px;
+    padding-top: 2.75rem;
   }
-  .stack .smoke {
-    position: absolute;
-    left: -25px;
-    bottom: 202px;
-    width: 150px;
-    height: 190px;
-    overflow: visible;
+  .year-says {
+    max-width: 19em;
+    font-size: 20px;
+    line-height: 1.3;
   }
-  .stack .chimney {
+  .year-scene {
+    position: relative;
+    width: 200%;
+    margin: -22% 0 0 -93%;
+    aspect-ratio: 2400 / 1333;
+  }
+  @media (min-width: 600px) and (max-width: 899px) {
+    .year-scene {
+      width: 150%;
+      margin: -16% 0 0 -50%;
+    }
+  }
+  .year-scene img {
+    object-fit: cover;
+    object-position: 78% 100%;
+  }
+  @media (min-width: 900px) {
+    .year {
+      height: clamp(600px, 55.5vw, 860px);
+    }
+    .year-words {
+      padding-top: clamp(2.5rem, 4.4vw, 4.5rem);
+    }
+    .year-says {
+      font-size: 22px;
+      max-width: 16em;
+    }
+    .year-scene {
+      position: absolute;
+      inset: 0;
+      width: auto;
+      margin: 0;
+      aspect-ratio: auto;
+    }
+  }
+
+  /* A stove door: shut, its glass is dark; open, its part of the house is lit */
+
+  .stove-row {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+  }
+  .stove-button {
+    display: block;
+    width: 100%;
+    text-align: center;
+    text-decoration: none;
+  }
+  .stove-box {
     position: relative;
     display: block;
-    width: 96px;
+    aspect-ratio: 5 / 6;
+    padding: 6%;
+    border-radius: 46% 46% 8px 8px / 30% 30% 8px 8px;
+    background: linear-gradient(135deg, var(--iron-light), var(--iron) 40%, var(--iron-dark));
+    box-shadow: 0 18px 24px -14px var(--iron-dark), inset 0 1px 1px var(--steel);
+    perspective: 700px;
+    transition: box-shadow 0.5s ease;
   }
-  @media (max-width: 899px) {
-    .edge {
-      height: 110px;
-      margin-top: -110px;
+  .stove-view {
+    position: relative;
+    display: block;
+    height: 100%;
+    overflow: hidden;
+    border-radius: 44% 44% 4px 4px / 28% 28% 4px 4px;
+    background: var(--lead);
+  }
+  /* the whole cabin, drawn large, with this service's part in the middle of the door */
+  .stove-view > span {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: calc(var(--zoom) * 100%);
+    aspect-ratio: 2400 / 1240;
+    transform: translate(calc(var(--x) * -100%), calc(var(--y) * -100%));
+    background: var(--lead); /* the night sky, for the light to fall on */
+  }
+  .stove-view img,
+  .night-scene img {
+    max-width: none;
+  }
+  .night-light {
+    mix-blend-mode: screen;
+    opacity: 0;
+    transition: opacity 0.6s ease;
+  }
+  .stove-view .night-light {
+    opacity: 0.4;
+  }
+  .stove-door {
+    position: absolute;
+    inset: 3%;
+    border: clamp(7px, 0.9vw, 12px) solid var(--iron);
+    border-top-color: var(--iron-light);
+    border-radius: 45% 45% 6px 6px / 29% 29% 6px 6px;
+    box-shadow: inset 0 0 0 1px var(--iron-dark), 0 1px 2px var(--iron-dark);
+    transform-origin: left;
+    transition: transform 0.7s cubic-bezier(0.3, 0.8, 0.3, 1);
+  }
+  .stove-glass {
+    position: absolute;
+    inset: 0;
+    border-radius: 42% 42% 2px 2px / 26% 26% 2px 2px;
+    background: linear-gradient(115deg, transparent 32%, rgba(255, 255, 255, 0.16) 33% 44%, transparent 45%), color-mix(in srgb, var(--iron-dark) 42%, transparent);
+  }
+  .stove-handle {
+    position: absolute;
+    right: -9px;
+    top: 50%;
+    width: 7px;
+    height: 24%;
+    border-radius: 4px;
+    background: linear-gradient(90deg, var(--steel-light), var(--steel-dark));
+  }
+  .stove-button[aria-pressed="true"] .stove-door,
+  a.stove-button:hover .stove-door,
+  a.stove-button:focus-visible .stove-door {
+    transform: rotateY(-106deg);
+  }
+  .stove-button[aria-pressed="true"] .night-light,
+  a.stove-button:hover .night-light,
+  a.stove-button:focus-visible .night-light {
+    opacity: 1;
+  }
+  .stove-button[aria-pressed="true"] .stove-box,
+  a.stove-button:hover .stove-box,
+  a.stove-button:focus-visible .stove-box {
+    box-shadow: 0 0 34px -4px color-mix(in srgb, var(--embers) 62%, transparent), inset 0 1px 1px var(--steel);
+  }
+  .stove-name {
+    display: block;
+    margin-top: 0.9rem;
+    font-size: 16px;
+    line-height: 1.2;
+  }
+  /* One bar under the picked one's name, however many lines the name takes */
+  .stove-name::after,
+  .thing-name::after {
+    content: "";
+    display: block;
+    width: 2.5rem;
+    height: 3px;
+    margin: 7px auto 0;
+  }
+  .stove-button[aria-pressed="true"] .stove-name::after {
+    background: var(--pop-navy);
+  }
+  .stove-row-wide {
+    margin-top: 2.5rem;
+  }
+  @media (min-width: 900px) {
+    .stove-row-wide {
+      max-width: 54rem;
+      gap: 4.5rem;
     }
-    .edge .stack {
-      left: auto;
-      right: 9%;
-      width: 70px;
+    .stove-row-wide .stove-name {
+      margin-top: 1.4rem;
+      font-size: 21px;
     }
-    .stack .chimney {
-      width: 70px;
+  }
+
+  /* The top of Services: the same cabin at night */
+
+  .night {
+    position: relative;
+    display: flex;
+    flex-direction: column-reverse;
+    overflow: hidden;
+    background: var(--lead);
+    color: var(--on-lead);
+  }
+  .night-words {
+    position: relative;
+    padding-top: 2.5rem;
+  }
+  .night-words .stove-row {
+    margin-top: 1.9rem;
+  }
+  .night-scene {
+    position: relative;
+    width: 190%;
+    margin: -6% 0 0 -78%;
+    aspect-ratio: 2400 / 1240;
+  }
+  @media (min-width: 600px) and (max-width: 1199px) {
+    .night-words .stove-row {
+      max-width: 34rem;
     }
-    .stack .smoke {
-      left: -18px;
-      width: 110px;
-      height: 150px;
-      bottom: 147px;
+    .night-scene {
+      width: 130%;
+      margin: -4% 0 0 -30%;
+    }
+  }
+  .night-scene img {
+    object-fit: cover;
+    object-position: 74% 100%;
+  }
+  .night-scene .night-light[data-on="true"] {
+    opacity: 1;
+  }
+  .night-says {
+    display: grid;
+    margin-top: 1.5rem;
+  }
+  .night-says > p {
+    grid-area: 1 / 1;
+  }
+  @media (min-width: 1200px) {
+    .night {
+      display: block;
+      height: clamp(600px, 51.6vw, 860px);
+    }
+    .night-words {
+      padding-top: clamp(2.5rem, 4vw, 4rem);
+    }
+    .night-words .stove-row,
+    .night-says {
+      max-width: min(25rem, 33vw);
+    }
+    .night-words .stove-row {
+      gap: 1.6rem;
+    }
+    .night-scene {
+      position: absolute;
+      inset: 0;
+      width: auto;
+      margin: 0;
+      aspect-ratio: auto;
+    }
+  }
+
+  /* An eighth of an inch, marked beside the soot */
+  .soot-mark {
+    position: absolute;
+    left: 96.5%;
+    top: 45%;
+    width: 9px;
+    height: 9%;
+    border: solid var(--pop);
+    border-width: 2px 2px 2px 0;
+  }
+  .soot-mark > span {
+    position: absolute;
+    left: calc(100% + 8px);
+    top: 50%;
+    font-size: 16px;
+    line-height: 1;
+    white-space: nowrap;
+    transform: translateY(-50%);
+  }
+
+  /* A button that is the thing itself. Picked, it stands forward with its fire lit; put in place, it's gone from the floor. */
+
+  .things {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.25rem 0.75rem;
+    align-items: end;
+    max-width: 36rem;
+  }
+  .things[data-set="wall"] {
+    grid-template-columns: repeat(2, minmax(0, 8.5rem));
+    gap: 2.5rem;
+  }
+  .things[data-set="insert"] {
+    grid-template-columns: repeat(2, minmax(0, 11rem));
+    gap: 2rem;
+  }
+  .things[data-set="jobs"] {
+    margin-top: 2.25rem;
+  }
+  .thing {
+    display: block;
+    width: 100%;
+    text-align: center;
+  }
+  .thing-picture {
+    position: relative;
+    display: block;
+    aspect-ratio: 1;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+  }
+  .thing-picture img {
+    object-fit: contain;
+    object-position: bottom;
+  }
+  .thing-fire {
+    opacity: 0;
+    transition: opacity 0.5s ease;
+  }
+  .thing-name {
+    display: block;
+    min-height: 2.5em;
+    margin-top: 0.7rem;
+    font-size: 15px;
+    line-height: 1.25;
+  }
+  .thing[data-kind="pick"] .thing-picture {
+    transform: scale(0.84);
+    transform-origin: bottom;
+  }
+  .thing[data-kind="pick"]:hover .thing-picture,
+  .thing[data-kind="pick"][aria-pressed="true"] .thing-picture {
+    transform: none;
+  }
+  .thing[aria-pressed="true"] .thing-fire {
+    opacity: 1;
+  }
+  .thing[data-kind="pick"][aria-pressed="true"] .thing-name::after {
+    background: var(--pop);
+  }
+  .thing[data-kind="place"]:hover .thing-picture {
+    transform: translateY(-4px);
+  }
+  .thing[data-kind="place"][aria-pressed="true"] .thing-picture {
+    opacity: 0.18;
+    transform: none;
+  }
+  @media (min-width: 900px) {
+    .thing-name {
+      font-size: 17px;
+    }
+  }
+
+  /* A chimney with a pin on each part, and the pressed part up close */
+
+  .parts {
+    display: grid;
+    gap: 1.5rem;
+  }
+  .parts-picture {
+    position: relative;
+    width: min(100%, 17.5rem);
+    aspect-ratio: 1000 / 1800;
+    margin-inline: auto;
+  }
+  .part-pin {
+    position: absolute;
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 999px;
+    transform: translate(-50%, -50%);
+  }
+  .part-pin span {
+    width: 18px;
+    height: 18px;
+    border: 4px solid var(--lead);
+    border-radius: 999px;
+    background: var(--paper);
+    box-shadow: 0 0 0 2px var(--paper), var(--shadow-raised);
+    transition: transform 0.2s ease;
+  }
+  .part-pin:hover span {
+    transform: scale(1.25);
+  }
+  .part-pin[aria-pressed="true"] span {
+    border-width: 2px;
+    background: var(--pop);
+    transform: scale(1.35);
+  }
+  .part-near {
+    order: -1;
+    display: grid;
+    grid-template-columns: 9.5rem minmax(0, 1fr);
+    gap: 1.25rem;
+    align-items: center;
+  }
+  .part-lens {
+    position: relative;
+    aspect-ratio: 1;
+    overflow: hidden;
+    border: 7px solid var(--steel);
+    border-radius: 999px;
+    background: var(--bone);
+    box-shadow: var(--shadow-card), inset 0 0 0 1px var(--iron);
+  }
+  .part-lens > span {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 260%;
+    aspect-ratio: 1000 / 1800;
+    transform: translate(calc(var(--near-x) * -100%), calc(var(--near-y) * -100%));
+    transition: transform 0.6s cubic-bezier(0.3, 0.8, 0.3, 1);
+  }
+  .part-lens img {
+    max-width: none;
+  }
+  .part-says {
+    min-height: 8.5rem;
+    align-content: center;
+  }
+  @media (min-width: 900px) {
+    .parts {
+      grid-template-columns: minmax(0, 27rem) minmax(0, 1fr);
+      gap: 5.5rem;
+      align-items: center;
+    }
+    .parts-picture {
+      width: 100%;
+    }
+    .part-pin {
+      width: 48px;
+      height: 48px;
+    }
+    .part-pin span {
+      width: 24px;
+      height: 24px;
+      border-width: 5px;
+    }
+    .part-near {
+      order: 0;
+      grid-template-columns: minmax(0, 26rem);
+      gap: 2rem;
+    }
+    .part-lens {
+      border-width: 12px;
+    }
+  }
+
+  /* An install, its parts lying beside where they go */
+
+  .together {
+    display: grid;
+    gap: 1.5rem;
+  }
+  .together-picture {
+    position: relative;
+    width: 100%;
+    max-width: 17.5rem;
+    margin-inline: auto;
+  }
+  .together-picture[data-set="stove"] {
+    aspect-ratio: 1000 / 1250;
+  }
+  .together-picture[data-set="insert"] {
+    max-width: 15.5rem;
+    aspect-ratio: 1000 / 1800;
+  }
+  .together-part {
+    opacity: 0;
+    transform: translateY(-14px);
+    transition: opacity 0.35s ease, transform 0.45s ease;
+  }
+  .together-part[data-on="true"] {
+    opacity: 1;
+    transform: none;
+  }
+  .together-fire {
+    mix-blend-mode: screen;
+    opacity: 0;
+    transition: opacity 0.9s ease 0.3s;
+  }
+  .together-fire[data-on="true"] {
+    opacity: 1;
+  }
+  .together-says {
+    min-height: 6.75rem;
+  }
+  @media (min-width: 900px) {
+    .together {
+      grid-template-columns: minmax(0, 30rem) minmax(0, 1fr);
+      gap: 5rem;
+      align-items: center;
+    }
+    .together-picture {
+      max-width: none;
+    }
+    .together-picture[data-set="insert"] {
+      max-width: 24rem;
+    }
+    .together-says {
+      min-height: 7.5rem;
+    }
+  }
+
+  /* Inside, the wall, outside */
+
+  .through-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.25rem 0.75rem;
+    margin-top: 2rem;
+  }
+  .through-photo {
+    position: relative;
+    aspect-ratio: 3 / 4;
+  }
+  .through-wall {
+    position: relative;
+    grid-column: 1 / -1;
+    order: -1;
+    aspect-ratio: 1;
+    overflow: hidden;
+    border-radius: 6px;
+    background: var(--bone);
+  }
+  @media (min-width: 900px) {
+    .through-row {
+      grid-template-columns: 3fr 2.4fr 3fr;
+      gap: 0;
+      align-items: start;
+    }
+    .through-wall {
+      grid-column: auto;
+      order: 0;
+      aspect-ratio: 2.4 / 4;
+      border-radius: 0;
+    }
+    .through-row figure:last-child figcaption {
+      text-align: right;
+    }
+  }
+
+  /* The stove dial, on a length of stove pipe standing on the stone */
+
+  .dial-row {
+    display: grid;
+    gap: 2.25rem;
+  }
+  .dial-seasons {
+    display: grid;
+    gap: 1.25rem;
+    margin-top: 2rem;
+  }
+  .dial-seasons li {
+    display: grid;
+    grid-template-columns: 9px minmax(0, 1fr);
+    gap: 0.15rem 1rem;
+    color: var(--stone);
+  }
+  .dial-seasons li > :last-child {
+    grid-column: 2;
+  }
+  .dial-seasons .cast {
+    font-size: 19px;
+  }
+  .dial-seasons li[aria-current] {
+    color: var(--ink);
+  }
+  .dial-seasons li[aria-current] .cast {
+    font-size: 30px;
+  }
+  .dial-color {
+    grid-row: 1 / 3;
+    border-radius: 3px;
+  }
+  .dial-pipe {
+    order: 1;
+    display: grid;
+    place-items: center;
+    width: min(100%, 22rem);
+    height: 29rem;
+    margin-inline: auto;
+    padding-bottom: 4rem;
+    border-top: 14px solid var(--iron);
+    background: linear-gradient(90deg, var(--iron-dark), var(--iron) 18%, var(--iron-light) 32%, var(--iron) 58%, var(--iron-dark));
+  }
+  .dial {
+    width: 76%;
+    filter: drop-shadow(0 14px 12px var(--iron-dark));
+  }
+  .dial-month {
+    font-size: 13px;
+    fill: var(--ink);
+  }
+  @media (min-width: 900px) {
+    .dial-row {
+      grid-template-columns: 1fr 1fr;
+      gap: 4.5rem;
+      align-items: center;
+    }
+    .dial-pipe {
+      order: 0;
     }
   }
 
@@ -646,15 +1163,10 @@
       width: 280px;
       height: 280px;
       top: auto;
-      bottom: -150px;
-      right: -90px;
+      bottom: -200px;
+      right: -140px;
     }
   }
-  /* the scarlet stripe: the one line between the heading and the work */
-  .stripe-top {
-    border-top: 2px solid var(--pop-navy);
-  }
-
   /* The visit card: the patch pinned at its corner, like it's sewn on */
 
   .visit-patch {
@@ -675,53 +1187,6 @@
     }
   }
 
-  /* Footer: the chimney again, smoke rising out of it */
-
-  .foot-edge {
-    position: relative;
-    height: 360px;
-    margin-top: -60px;
-    pointer-events: none;
-  }
-  .foot-edge .smoke {
-    position: absolute;
-    right: calc(11% - 29px);
-    bottom: 208px;
-    width: 150px;
-    height: 190px;
-    overflow: visible;
-  }
-  .foot-edge .chimney {
-    position: absolute;
-    right: 11%;
-    bottom: 8px;
-    width: 96px;
-  }
-  .foot-edge .ground {
-    position: absolute;
-    z-index: 1; /* in front of the chimney's base */
-    left: 0;
-    right: 0;
-    bottom: -1px;
-    height: 70px;
-    width: 100%;
-    color: var(--lead);
-  }
-  @media (max-width: 899px) {
-    .foot-edge {
-      height: 300px;
-    }
-    .foot-edge .chimney {
-      right: 8%;
-      width: 70px;
-    }
-    .foot-edge .smoke {
-      right: calc(8% - 20px);
-      width: 110px;
-      height: 150px;
-      bottom: 155px;
-    }
-  }
 }
 
 /* Skip link: hidden above the header until a keyboard reaches it, then it drops in like a tab. */

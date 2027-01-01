@@ -34,9 +34,10 @@ export const sf = {
 
 // [fb] "I sweep chimneys and do inspections. I also assist home owners with hearth appliance installs."
 export const services = [
-  { key: "sweeping", name: "Chimney sweeping" },
-  { key: "inspections", name: "Inspections" },
-  { key: "installs", name: "Hearth appliance installs" },
+  // `says` the services in his own words; the inspection rule is from lib/chimney.ts
+  { key: "sweeping", name: "Chimney sweeping", says: "Certified chimney sweep through the Chimney Safety Institute of America.", more: "When to sweep" },
+  { key: "inspections", name: "Inspections", says: "Every chimney should be inspected at least once a year.", more: "Inside a chimney" },
+  { key: "installs", name: "Hearth appliance installs", says: "I also assist home owners with hearth appliance installs.", more: "Putting in a wood stove" },
 ] as const;
 
 // [google] His best and most recent Google reviews, all 5 stars, posted about three
